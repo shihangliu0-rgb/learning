@@ -1,0 +1,1 @@
+{"name":"DeepSeekNote","version":"1.0.0","entry":"__init__.py"}
