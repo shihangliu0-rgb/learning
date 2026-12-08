@@ -103,6 +103,30 @@ QPushButton#PrimaryButton:disabled {
     background: #C9D9D4;
     color: #F8FBFA;
 }
+QPushButton#ToolButton {
+    background: #FFFFFF;
+    color: #536174;
+    border: 1px solid #E0E5EC;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-weight: 600;
+}
+QPushButton#ToolButton:hover {
+    background: #F6F8FA;
+    border-color: #C8D1DC;
+}
+QComboBox#SortBox {
+    background: #FFFFFF;
+    color: #536174;
+    border: 1px solid #E0E5EC;
+    border-radius: 8px;
+    padding: 8px 10px;
+    min-height: 18px;
+}
+QComboBox#SortBox::drop-down {
+    border: none;
+    width: 24px;
+}
 QFrame#StatCard {
     background: #FFFFFF;
     border: 1px solid #E9EDF2;
@@ -160,6 +184,18 @@ QStatusBar {
     color: #7B8798;
     border-top: 1px solid #E6EAF0;
     font-size: 8.5pt;
+}
+QDialog {
+    background: #F8FAFC;
+}
+QListWidget, QPlainTextEdit {
+    background: #FFFFFF;
+    border: 1px solid #E0E5EC;
+    border-radius: 8px;
+    padding: 6px;
+}
+QProgressDialog QLabel {
+    color: #465469;
 }
 QScrollArea#SidebarScroll {
     background: transparent;
