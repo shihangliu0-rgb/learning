@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="31220537" android:versionName="2.2.17.S" android:compileSdkVersion="33" android:compileSdkVersionCodename="13" package="com.xiaomi.macro" platformBuildVersionCode="33" platformBuildVersionName="13">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
+  <permission android:name="com.xiaomi.macro.permission" android:protectionLevel="0x00000000"/>
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-permission android:name="android.permission.SYSTEM_OVERLAY_WINDOW"/>
+  <uses-permission android:name="com.xiaomi.macro.permission"/>
+  <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+  <uses-permission android:name="android.permission.GET_ACCOUNTS_PRIVILEGED"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+  <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
+  <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+  <permission android:name="com.xiaomi.macro.permission.ACCESS_MACRO_PROVIDER" android:protectionLevel="0x00000003"/>
+  <permission android:name="com.xiaomi.macro.permission.ACCESS_TRACKINFO" android:protectionLevel="0x00000003"/>
+  <application android:theme="@7F100006" android:label="@7F0F001B" android:icon="@7F070098" android:name="com.xiaomi.macro.MacroApplication" android:allowBackup="false" android:supportsRtl="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+    <meta-data android:name="use_miui_font" android:value="true"/>
+    <provider android:name="com.xiaomi.macro.greendao.MacroProvider" android:enabled="true" android:exported="false" android:authorities="com.blackshark.macro.macroprovider"/>
+    <provider android:name="com.xiaomi.macro.persistence.MacroStatusProvider" android:permission="com.xiaomi.macro.permission.ACCESS_MACRO_PROVIDER" android:enabled="true" android:exported="true" android:authorities="com.xiaomi.macro.MacroStatusProvider"/>
+    <service android:name="com.xiaomi.macro.MainService" android:permission="com.xiaomi.macro.permission" android:enabled="true" android:exported="true"/>
+  </application>
+</manifest>
