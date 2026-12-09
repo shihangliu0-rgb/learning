@@ -386,6 +386,57 @@ if (delta - restTimeCount >= 0) {
 
 > 关于 `shoulderkey`：这是 MIUI/HyperOS 的框架类，AOSP 没有；`getSystemService("shoulderkey")` 拿到的服务实现位于 `system_server`，不在 APK 内。它在系统侧如何获得全局触摸（通常是 `InputManager.monitorInput`，需要 `INJECT_EVENTS` 级别权限）、如何做注入鉴权，均**无法从本样本验证**。
 
+#### 5.1.1 系统侧到底怎么放行的（外部证据，非本 APK）
+
+MIUI 系统镜像的第三方反编译项目 [`chrmhoffmann/miui-services`](https://github.com/chrmhoffmann/miui-services/blob/fba6b27f43ee39c1a5d5a62d1dcfb45246eddb27/sources/com/android/server/input/shoulderkey/ShoulderKeyManagerService.java#L168-L175)（2024-05 快照）里的 `com.android.server.input.shoulderkey.ShoulderKeyManagerService`，直接给出了注入的鉴权方式：
+
+```java
+private final HashSet<String> mInjcetEeventPackages = new HashSet<>();
+
+private void init() {
+    ...
+    this.mInjcetEeventPackages.add("com.xiaomi.macro");          // 本样本
+    this.mInjcetEeventPackages.add("com.xiaomi.migameservice");  // 小米游戏服务
+    this.mInjcetEeventPackages.add("com.xiaomi.joyose");         // 小米云控/游戏调优
+}
+
+private boolean checkInjectEventsPermission() {
+    int pid = Binder.getCallingPid();
+    return this.mInjcetEeventPackages.contains(ProcessUtils.getPackageNameByPid(pid));
+}
+
+public void setInjectMotionEventStatus(boolean enable) {
+    if (!checkInjectEventsPermission()) {
+        Slog.d(TAG, Binder.getCallingPid() + "process Not have INJECT_EVENTS permission!");
+        return;   // 静默丢弃，不抛异常
+    }
+    ...
+}
+
+public void injectTouchMotionEvent(MotionEvent event) {
+    if (!checkInjectEventsPermission()) {
+        Slog.d(TAG, Binder.getCallingPid() + " Not have INJECT_EVENTS permission!");
+        return;   // 静默丢弃，不抛异常
+    }
+    ...
+}
+
+public void registerTouchMotionEventListener(ITouchMotionEventListener listener) {
+    // 这个版本里没有权限检查，只按 pid 记录 listener
+    ...
+}
+```
+
+这段系统代码解释了全部现象：
+
+1. **方法名有误导性**：`checkInjectEventsPermission()` 并不检查 `android.permission.INJECT_EVENTS`，而是检查**调用方包名**是否在 `mInjcetEeventPackages` 里。日志里写 “Not have INJECT_EVENTS permission” 只是文案。
+2. **`com.xiaomi.macro` 是硬编码白名单成员**，所以 MiMacro 能调用；其他包名一律进不去。
+3. **白名单不在 APK 里**，也不在 `/system/etc/permissions/privapp-permissions-*.xml` 里，而在 `system_server` 的 `services.jar` / `miui-services.jar` 代码里。给 APK 加权限、改 Manifest 都没用。
+4. **`registerTouchMotionEventListener` 没有权限检查**：录制/订阅这一半只受“能否拿到隐藏 Binder”限制；注入/注入开关这一半才是白名单。
+5. 注入真正的落点是 `MiInputManager.getInstance().injectMotionEvent(event, 2)`，在注入前还会按当前屏幕旋转对坐标做 `applyTransform`。
+
+> 注意：该仓库是对某一版 MIUI/HyperOS 系统镜像的反编译，不是本 APK，也不保证与你设备固件完全一致；但白名单中的 `com.xiaomi.macro` 与本样本完全对应。不同 MIUI 版本也可能改用 `enforceCallingPermission(INJECT_EVENTS)` 之类的实现，届时异常信息会直接给出所需权限名。
+
 ### 5.2 应用对外暴露的组件接口
 
 #### (1) `MainService`（启动悬浮窗的主入口）
@@ -508,10 +559,10 @@ adb shell am startservice \
    实际风险取决于：悬浮窗权限、`support_mi_game_macro` 特性开关、以及系统侧 `shoulderkey` 服务是否只对特定 uid 开放。
 
 2. **全局触摸订阅是隐私敏感能力**
-   只要注册了 `registerTouchMotionEventListener`，应用就能收到系统范围的触摸流。代码里**没有按前台包名过滤**（`gamePackage` 只用于数据归属），如果系统侧也不过滤，那么在其他应用（包括输入密码）时的触摸也会进入回调。样本无法证明系统侧是否限制，属于需要运行时验证的点。
+   只要注册了 `registerTouchMotionEventListener`，应用就能收到系统范围的触摸流。APK 侧**没有按前台包名过滤**（`gamePackage` 只用于数据归属）；5.1.1 的外部系统代码里，`deliverTouchMotionEvent()` 也只是遍历所有 listener 转发，没有看到前台包过滤。若该实现与本机固件一致，那么在其他应用（包括输入密码）时的触摸也会进入回调。该行为仍需设备验证。
 
 3. **注入能力不在 APK 内**
-   APK 只调用 `injectTouchMotionEvent`；真正的注入发生在 `system_server`，通常需要 `INJECT_EVENTS`（signature）级别的权限。值得注意的是，样本**没有声明** `INJECT_EVENTS`，也没有声明任何 MIUI 自定义的 shoulderkey 权限，因此系统侧大概率按**签名/uid 白名单**放行。普通第三方应用即使拿到这个 APK 也无法获得同样能力。
+   APK 只调用 `injectTouchMotionEvent`；真正的注入发生在 `system_server`。AOSP 的输入注入通常要求 `INJECT_EVENTS`（signature），但 5.1.1 所示 MIUI 实现并不校验该权限，而是校验硬编码的**包名白名单**（`com.xiaomi.macro`、`com.xiaomi.migameservice`、`com.xiaomi.joyose`）。样本自身也没有声明 `INJECT_EVENTS` 或任何 shoulderkey 权限。普通第三方应用即使补上 `INJECT_EVENTS`，也会因为包名不在白名单里被静默丢弃。
 
 4. **签名与特权**
    证书 `CN=MIUI`、`WRITE_SECURE_SETTINGS`、`INTERACT_ACROSS_USERS`、`SYSTEM_ALERT_WINDOW` 表明它是 MIUI 预置特权应用（priv-app）。这类权限在普通安装场景下不会被授予。
@@ -520,7 +571,7 @@ adb shell am startservice \
    `onDestroy()` 直接杀进程，比较激进；如果由外部反复 start/stop，可能造成进程频繁重启。
 
 6. **未做运行时验证**
-   本次没有设备/MIUI 系统服务源码，因此“系统服务是否按 uid 鉴权”“是否只转发游戏触摸”“注入是否只对前台生效”均为未知。
+   本次没有设备；系统服务实现来自外部反编译快照（5.1.1），因此“是否只转发游戏触摸”“注入是否只对前台生效”“白名单是否与本机固件一致”仍需设备验证。
 
 ---
 
@@ -562,6 +613,10 @@ PY
 
 # 4) 核对数据库 schema
 strings <(unzip -p xiaomi_macro.apk classes.dex) | grep -E 'CREATE TABLE|MACRO_MOTION_EVENT|MACRO_PARAMETER'
+
+# 5) 在有 root 的 MIUI 设备上核对系统侧实现/白名单
+adb shell dumpsys shoulderkey | head -40
+adb shell service list | grep -i shoulder
 ```
 
 已附文件：
@@ -579,7 +634,7 @@ strings <(unzip -p xiaomi_macro.apk classes.dex) | grep -E 'CREATE TABLE|MACRO_M
 2. **反编译噪声**：DAD 输出把 `float` 常量显示成整数（如 `1073741824` 实为 `2.0f`、`4607182418800017408` 实为 `1.0`），本文已按语义还原；极少数控制流（`UsingMacroThread` 的停止分支）可能因反编译重排而不完全精确。
 3. **REA 的 Android 深度分析未启用**：JADX/apktool 的 release 资源在当前网络不可达，类/方法结论来自 androguard，未做 JADX 交叉验证。
 4. **签名未验签**：REA 明确说明只做结构解析，证书链、撤销、真实性未评估。
-5. **系统服务 API 未在 AOSP 文档中**：`miui.hardware.shoulderkey.ShoulderKeyManager` 属于厂商私有 API，方法语义依据调用点与命名推断。
+5. **系统服务实现来自外部快照**：5.1.1 引用的 `miui-services` 是第三方对某版 MIUI/HyperOS 系统镜像的反编译，不是本 APK 的一部分；白名单内容可能随固件版本变化。
 
 ---
 
