@@ -55,6 +55,7 @@ flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
 - **服务存在，且不是靠肩键注册**：`mSupportShoulderKey=false` 但 `shoulderkey` 已注册；按 2024 快照唯一注册条件，说明 `SUPPORT_MIGAMEMACRO=true`（【名称推断】）；`support_mi_game_macro=true` 吻合。
 - **MiMacro 是预装系统应用，但不是 priv-app**：`codePath=/product/app/...`，flags 有 `SYSTEM`、没有 `PRIVILEGED`。它仍能通过白名单，进一步说明**签名/priv-app 不是这道门的钥匙**。
 - **当前没有应用在录制/注入**：`mRecordEventStatus=false`、`mInjectEventPids=[]` 只是默认态；MiMacro 未运行或未调用 `setInjectMotionEventStatus(true)`，**不能据此说注入不可用**。
+- **`mSupportShoulderKey=false` 不挡注入**：两个注入方法只调 `checkInjectEventsPermission()`，不读 `mSupportShoulderKey`；这个字段只影响肩键开关/快捷键（`isShoulderKeyCanShortCut` 等）。K80 没有肩键，但注入路径仍可用（前提是白名单/开关）。
 - **普通第三方包名仍不在白名单**：实机确认的是服务存在和 MiMacro 的预装身份，不改变 §6 的结论。下一步要启动 MiMacro 录制/回放，观察 `mInjectEventPids` 是否出现其 pid。
 
 ---

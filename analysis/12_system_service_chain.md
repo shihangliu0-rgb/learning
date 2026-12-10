@@ -127,6 +127,7 @@ SHOULDERKEY MANAGER (dumpsys shoulderkey)
 - 服务**已注册**，且 Binder 接口名就是 `miui.hardware.shoulderkey.IShoulderKeyManager`；§2.4 的 AIDL/Stub 结论得到实机确认。
 - `mSupportShoulderKey=false` 但服务存在；按唯一注册条件，说明 `SUPPORT_MIGAMEMACRO=true`（【名称推断】）。`support_mi_game_macro=true` 与之一致。
 - `mRecordEventStatus=false`、`mInjectEventPids=[]` 说明当前没有 listener、也没有应用调用 `setInjectMotionEventStatus(true)`；这是默认态，不是“注入失败”的证据。
+- `mSupportShoulderKey=false` 只影响肩键开关/快捷键；`injectTouchMotionEvent` / `setInjectMotionEventStatus` 不读这个字段，所以它不挡注入。
 - **仍需验证**：启动 MiMacro 录制/回放后，`mInjectEventPids` 是否出现其 pid、`mRecordEventStatus` 是否变 true、事件是否真的进入游戏。
 
 ### 2.4 服务类与 Binder 接口
