@@ -31,6 +31,40 @@
 7. **【名称推断】** APK 里 `registerTouchMotionEventListener(listener, handler)` 是 2 参数，服务端 AIDL 是 1 参数；说明 APK 调的是 framework 客户端 wrapper，wrapper 内部把回调切到 `Handler`，再以 `ITouchMotionEventListener` 走 Binder。
 8. **【APK 实证】+【服务端实证】** `setInjectMotionEventStatus` 在 APK 里被 `catch (SecurityException)` 包着；但服务端拒绝时只是 `Slog.d(...); return;`，**不抛异常**。所以“Java 调用没崩”不等于“权限通过”，见 §5。
 
+### 1.1 实机补充（2026-12-09，`zorn` / 用户称 Redmi K80）
+
+> `【实机观察】` 是本次 adb 运行态输出，不是源码级证据；它用于确认/否证前四类结论，不替代四级标签。
+
+【实机观察】`service list`：
+
+```text
+342     shoulderkey: [miui.hardware.shoulderkey.IShoulderKeyManager]
+```
+
+【实机观察】`dumpsys shoulderkey`：
+
+```text
+SHOULDERKEY MANAGER (dumpsys shoulderkey)
+    DEBUG=false
+    mIsGameMode=false
+    mSupportShoulderKey=false
+    mRecordEventStatus=false
+    mInjectEventPids=[]
+```
+
+【实机观察】`/product/etc/device_features/zorn.xml`：
+
+```xml
+<bool name="support_mi_game_macro">true</bool>
+```
+
+解读：
+
+- **服务存在**：`shoulderkey` Binder 已注册，且接口名就是 `miui.hardware.shoulderkey.IShoulderKeyManager`；这验证了 §3 的 AIDL/Stub 结论。
+- **不是肩键注册的**：`mSupportShoulderKey=false`，但服务存在；按 2024 快照唯一的注册条件（`SUPPORT_SHOULDERKEY || SUPPORT_MIGAMEMACRO`），说明 `SUPPORT_MIGAMEMACRO` 为 true（【名称推断】）；`support_mi_game_macro=true` 与之一致。
+- **当前没有应用在录制/注入**：`mRecordEventStatus=false`、`mInjectEventPids=[]` 是“没有 listener / 没有调用 `setInjectMotionEventStatus(true)`”的默认状态，**不能据此判断注入不可用**。
+- **仍未验证**：启动 MiMacro 并实际录制/回放后，`mInjectEventPids` 是否出现其 pid、`mRecordEventStatus` 是否变 true、触摸是否真的被注入。需要下一步实机操作。
+
 ---
 
 ## 2. APK 侧的 API 形态
@@ -493,7 +527,8 @@ this.mInjcetEeventPackages.add("com.xiaomi.joyose");
 | `ShoulderKeyManager` 客户端 wrapper 的真实方法签名/重载 | 【未验证】 | 从目标机 `/system/framework/framework.jar` 反编译 |
 | `IShoulderKeyManager` 的 AIDL 事务码、是否 `oneway` | 【未验证】 | 同上 |
 | `ITouchMotionEventListener` 的 AIDL 定义 | 【未验证】 | 同上 |
-| 目标 K80 固件是否注册 `shoulderkey` | 【未验证】 | 设备 `service list` / `dumpsys` |
+| 目标 K80 固件是否注册 `shoulderkey` | **已确认存在**（2026-12-09，`zorn`） | `service list` / `dumpsys` |
+| 目标 K80 上注入是否真正生效 | 【未验证】 | 启动 MiMacro 录制/回放，观察 `mInjectEventPids` / `mRecordEventStatus` |
 | 目标固件用 package 还是 process 检查 | 【未验证】 | 反编译目标机 `services.jar` |
 | native `libmiinputflinger` 的注入落点/是否再校验 UID | 【未验证】 | 拉取并分析 `.so` |
 
@@ -513,6 +548,13 @@ this.mInjcetEeventPackages.add("com.xiaomi.joyose");
   - `com_xiaomi_macro_MacroInputManager$EventListener.java`
   - `com_xiaomi_macro_using_UsingMacroThread.java`
 - `dex_strings.txt`（`IShoulderKeyManager`/`ITouchMotionEventListener` 命中 0）
+
+### 实机（2026-12-09，`zorn`）
+
+- `adb shell service list | grep -i shoulder`
+- `adb shell dumpsys shoulderkey`
+- `adb shell dumpsys package com.xiaomi.macro`
+- `adb shell grep -R support_mi_game_macro /product/etc/device_features`
 
 ### 服务端侧（公开镜像）
 

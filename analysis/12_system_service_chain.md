@@ -102,7 +102,32 @@ ShoulderKeyManager.SUPPORT_SHOULDERKEY || ShoulderKeyManager.SUPPORT_MIGAMEMACRO
 - APK 的 `MainService.setInjectStatus()` 会打印 `inject: ... failed, null`（`MainService.java:271-276`），不会注入；
 - `registerTouchMotionEventListener` 也无法注册（对象为 null）。
 
-【未验证】`SUPPORT_SHOULDERKEY` / `SUPPORT_MIGAMEMACRO` 在目标 K80 固件上的取值；需要看 `framework.jar` 或设备 `dumpsys`。名字上，`SUPPORT_MIGAMEMACRO` 很可能对应 `FeatureParser` 的 `support_mi_game_macro`（【名称推断】）。
+### 2.3.1 实机确认（2026-12-09，`zorn` / 用户称 Redmi K80）
+
+> `【实机观察】` 是 adb 运行态输出，不是源码级证据。
+
+```text
+342     shoulderkey: [miui.hardware.shoulderkey.IShoulderKeyManager]
+
+SHOULDERKEY MANAGER (dumpsys shoulderkey)
+    DEBUG=false
+    mIsGameMode=false
+    mSupportShoulderKey=false
+    mRecordEventStatus=false
+    mInjectEventPids=[]
+```
+
+```xml
+<!-- /product/etc/device_features/zorn.xml -->
+<bool name="support_mi_game_macro">true</bool>
+```
+
+解读：
+
+- 服务**已注册**，且 Binder 接口名就是 `miui.hardware.shoulderkey.IShoulderKeyManager`；§2.4 的 AIDL/Stub 结论得到实机确认。
+- `mSupportShoulderKey=false` 但服务存在；按唯一注册条件，说明 `SUPPORT_MIGAMEMACRO=true`（【名称推断】）。`support_mi_game_macro=true` 与之一致。
+- `mRecordEventStatus=false`、`mInjectEventPids=[]` 说明当前没有 listener、也没有应用调用 `setInjectMotionEventStatus(true)`；这是默认态，不是“注入失败”的证据。
+- **仍需验证**：启动 MiMacro 录制/回放后，`mInjectEventPids` 是否出现其 pid、`mRecordEventStatus` 是否变 true、事件是否真的进入游戏。
 
 ### 2.4 服务类与 Binder 接口
 
@@ -116,6 +141,8 @@ public class ShoulderKeyManagerService extends IShoulderKeyManager.Stub {
 - 新：`ShoulderKeyManagerService.java:65`
 
 【名称推断】`IShoulderKeyManager` 是 `framework.jar` 中的 AIDL 接口；`ShoulderKeyManagerService` 是它的 Stub 实现。`IInterface` 的 Binder 描述符、事务码在 framework 侧，本文没有拿到。
+
+【实机观察】`service list` 直接显示 `shoulderkey: [miui.hardware.shoulderkey.IShoulderKeyManager]`，确认接口名与 Binder 类型。
 
 ---
 
@@ -450,11 +477,11 @@ updateRecordEventStatus(false);  // native 录制关
 |---|---|---|---|
 | 旧快照（2024-05） | 有（条件注册） | `SystemServerImpl.java:145-148` | 代码层面可用 |
 | HyperOS 1.0.4 / PERIDOT 快照 | 有（条件注册） | `SystemServerImpl.java:134-137` + `Lifecycle` | 代码层面可用 |
-| HyperOS 2.x | 未知 | 没有 dump | 【未验证】 |
+| HyperOS 2.x（其他机型） | 未知 | 没有 dump | 【未验证】 |
 | HyperOS 3.x | 未知 | 没有 dump | 【未验证】 |
-| Redmi K80 | 未知 | 没有实机/固件 | 【未验证】 |
+| Redmi K80 / `zorn`（实机） | **有（实机确认）** | `service list` / `dumpsys shoulderkey` | 服务存在；`mSupportShoulderKey=false`；注入待测 |
 
-【APK 实证】APK `minSdkVersion=26`、`targetSdkVersion=33`（`AndroidManifest.decoded.xml:2`），所以它能跑在 Android 8.0+；但这只说明 APK 能安装，不说明目标 ROM 有 `shoulderkey` 服务。
+【APK 实证】APK `minSdkVersion=26`、`targetSdkVersion=33`（`AndroidManifest.decoded.xml:2`），所以它能跑在 Android 8.0+；但这只说明 APK 能安装，不说明每个 ROM 都有 `shoulderkey` 服务（本次 K80/`zorn` 已实机确认有）。
 
 【APK 实证】`MainService.onStartCommand()` 还要求 `support_mi_game_macro` 为 true（`:359`）；false 时直接跳过，不初始化悬浮窗。这比“服务是否存在”更早地挡住了功能。
 
@@ -477,6 +504,12 @@ updateRecordEventStatus(false);  // native 录制关
 ---
 
 ## 10. 证据索引
+
+### 实机（2026-12-09，`zorn`）
+
+- `adb shell service list | grep -i shoulder`
+- `adb shell dumpsys shoulderkey`
+- `adb shell grep -R support_mi_game_macro /product/etc/device_features`
 
 ### 服务端（旧，2024-05）
 

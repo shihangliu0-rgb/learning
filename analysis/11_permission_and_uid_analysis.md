@@ -26,6 +26,37 @@
 6. **【APK 实证】** MiMacro 不声明 `android.permission.INJECT_EVENTS`，却仍能注入；这直接证明它走的是私有 Binder 白名单，而不是 Android 权限。
 7. **【APK 实证】+【服务端实证】** 服务端拒绝时是 `void + return`，不抛 `SecurityException`；APK 的 `catch (SecurityException)` 捕获不到这种拒绝。**“调用成功/没崩”不能作为权限通过的证据。**
 
+### 1.1 实机补充（2026-12-09，`zorn` / 用户称 Redmi K80）
+
+> `【实机观察】` 是 adb 运行态输出，不是源码级证据；它确认/否证结论，不替代四级标签。
+
+【实机观察】
+
+```text
+342     shoulderkey: [miui.hardware.shoulderkey.IShoulderKeyManager]
+    mSupportShoulderKey=false
+    mRecordEventStatus=false
+    mInjectEventPids=[]
+```
+
+```text
+codePath=/product/app/com.xiaomi.macro
+versionName=2.2.17.S
+flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+```
+
+```xml
+<!-- /product/etc/device_features/zorn.xml -->
+<bool name="support_mi_game_macro">true</bool>
+```
+
+解读：
+
+- **服务存在，且不是靠肩键注册**：`mSupportShoulderKey=false` 但 `shoulderkey` 已注册；按 2024 快照唯一注册条件，说明 `SUPPORT_MIGAMEMACRO=true`（【名称推断】）；`support_mi_game_macro=true` 吻合。
+- **MiMacro 是预装系统应用，但不是 priv-app**：`codePath=/product/app/...`，flags 有 `SYSTEM`、没有 `PRIVILEGED`。它仍能通过白名单，进一步说明**签名/priv-app 不是这道门的钥匙**。
+- **当前没有应用在录制/注入**：`mRecordEventStatus=false`、`mInjectEventPids=[]` 只是默认态；MiMacro 未运行或未调用 `setInjectMotionEventStatus(true)`，**不能据此说注入不可用**。
+- **普通第三方包名仍不在白名单**：实机确认的是服务存在和 MiMacro 的预装身份，不改变 §6 的结论。下一步要启动 MiMacro 录制/回放，观察 `mInjectEventPids` 是否出现其 pid。
+
 ---
 
 ## 2. 服务端鉴权代码逐行
@@ -191,7 +222,7 @@ public void registerTouchMotionEventListener(ITouchMotionEventListener listener)
 | 前台应用 | **否** | `mCurrentForegroundPkg` 只用于 OneTrack 标签（`:543`、`:579-584`） | 不参与投递/注入 |
 | 游戏空间 / `gb_boosting` | **否（注入方法内）** | `mIsGameMode` 只用于肩键映射和 booster（`:446`、`:466`、`:501`、`:754`） | 但退出游戏模式会清空注入/录制，见 §5.4 |
 | 显示屏 | **否** | `mDisplayInfo` 固定 display 0（`:212`） | 只按 display 0 做旋转/缩放 |
-| MIUI FeatureParser | **否（服务方法内）** | 注册条件用 `ShoulderKeyManager.SUPPORT_*`；APK 自己用 `support_mi_game_macro` | 见 §5.5 |
+| MIUI FeatureParser | **否（服务方法内）** | 注册条件用 `ShoulderKeyManager.SUPPORT_*`；APK 自己用 `support_mi_game_macro` | 实机 `support_mi_game_macro=true`；服务由 macro flag 注册 |
 | 调用方是否在 `mInjectEventPids` | **否** | `injectTouchMotionEvent` 只调 `checkInjectEventsPermission` | 全局开关，见 §5.2 |
 
 ---
@@ -215,6 +246,8 @@ public void registerTouchMotionEventListener(ITouchMotionEventListener listener)
 - 签名证书：`C=CN, ST=Beijing, L=Beijing, O=Xiaomi, OU=MIUI, CN=MIUI`，sha256 `c9009d01ebf9f5d0302bc71b2fe9aa9a47a432bba17308a3111b75d7b2149025`，v1/v2/v3 一致（`analysis/rea_apk_signature.json`）。
 - Manifest 请求了 `WRITE_SECURE_SETTINGS`、`INTERACT_ACROSS_USERS`、`GET_ACCOUNTS_PRIVILEGED` 等系统级权限（`:11-15`）。
 - 没有请求 `INJECT_EVENTS`（`grep` 无结果）。
+
+【实机观察】`codePath=/product/app/com.xiaomi.macro`，app flags 为 `[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]`，**没有 `PRIVILEGED`**；版本 2.2.17.S。说明它是预装系统应用，但不是 priv-app。
 
 这些事实说明它“像”一个预装的系统应用；但**服务端不检查签名/权限**，所以这些事实是背景，不是放行机制。即使把签名换成别的，只要包名仍是 `com.xiaomi.macro`，按这两个快照的代码仍会放行。
 
@@ -422,6 +455,13 @@ native 输入管线（具体落点未验证）
 - `analysis/rea_apk_signature.json`（MIUI 证书指纹）
 - `/home/user/src/com_xiaomi_macro_MainService.java`（`:283`、`:284-289`、`:324`、`:359`、`:384`）
 - `dex_strings.txt`（`IShoulderKeyManager`/`ITouchMotionEventListener` 0 命中）
+
+### 实机（2026-12-09，`zorn`）
+
+- `adb shell service list | grep -i shoulder`
+- `adb shell dumpsys shoulderkey`
+- `adb shell dumpsys package com.xiaomi.macro`
+- `adb shell grep -R support_mi_game_macro /product/etc/device_features`
 
 ### 服务端
 

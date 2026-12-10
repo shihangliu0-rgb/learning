@@ -22,9 +22,43 @@
 |---|---|---|---|
 | 1 | 普通第三方 APK 能否调用这套接口？ | **注入/注入开关：不能。** 服务端只认 3 个包名（或进程名），普通包名被静默 `return`。**注册监听：服务端代码没有权限检查**，理论上可构造隐藏 Binder/AIDL 订阅，但受 hidden API、SELinux、AIDL 描述符限制，**未验证，且不应作为稳定能力**。 | 【服务端实证】+【未验证】 |
 | 2 | 是否需要系统签名 / privileged / 白名单 / Root？ | **不是 Android 权限模型。** 签名、priv-app 本身都不够；需要包名/进程名落在白名单，或 Root/Magisk hook。若只做注册监听，理论上不需要签名/priv-app，但实际可达性未验证。 | 【服务端实证】+【名称推断】 |
-| 3 | Redmi K80 / HyperOS 上是否可用？ | **未证实。** 服务只在 `SUPPORT_SHOULDERKEY \|\| SUPPORT_MIGAMEMACRO` 时注册；K80 无肩键，前者很可能为 false，后者取决于 feature。HyperOS 1.0.4 快照已有该服务；HyperOS 2.x/3.x 与 K80 没有材料。必须在目标机 `service list` / `dumpsys shoulderkey` 验证。 | 【未验证】 |
+| 3 | Redmi K80 / HyperOS 上是否可用？ | **K80 实机（`zorn`）已确认服务存在**：`service list` 有 `shoulderkey`，`mSupportShoulderKey=false`，`support_mi_game_macro=true`。当前 `mRecordEventStatus=false`、`mInjectEventPids=[]`，说明还没有 app 注册/开启注入；**实际注入仍需启动 MiMacro 录制/回放验证**。HyperOS 2.x/3.x 其他机型仍无材料。 | 【实机观察】+【未验证】 |
 | 4 | Shizuku 是否可行？ | **不能直接复用。** Shizuku 以 shell 身份代发 Binder，`shoulderkey` 服务看到的是 Shizuku server 的 pid/进程名，不是白名单包。Shizuku + `input` 可做有限点击/滑动，但那是另一条注入路线，不是 `ShoulderKeyManager`；Shizuku 也不能给普通应用授予 `INJECT_EVENTS`。 | 【名称推断】+【未验证】 |
 | 5 | 替代路线？ | **无 root：** `AccessibilityService.dispatchGesture` 回放（推荐）、`MediaProjection` 仅录屏辅助。**有 root：** `input` / `uinput` / `evdev` / `getevent`，或 hook 白名单。**正规集成：** 系统预装 + 厂商白名单/OEM 合作。**测试：** adb/Shizuku `input`。没有公开 API 能等价替代“全局原始触摸录制 + 原生注入”。 | 【名称推断】+【未验证】 |
+
+### 1.1 实机补充（2026-12-09，`zorn` / 用户称 Redmi K80）
+
+> `【实机观察】` 是 adb 运行态输出，不是源码级证据；它确认/否证结论，不替代四级标签。
+
+```text
+342     shoulderkey: [miui.hardware.shoulderkey.IShoulderKeyManager]
+
+SHOULDERKEY MANAGER (dumpsys shoulderkey)
+    DEBUG=false
+    mIsGameMode=false
+    mSupportShoulderKey=false
+    mRecordEventStatus=false
+    mInjectEventPids=[]
+```
+
+```text
+codePath=/product/app/com.xiaomi.macro
+versionName=2.2.17.S
+flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+```
+
+```xml
+<!-- /product/etc/device_features/zorn.xml -->
+<bool name="support_mi_game_macro">true</bool>
+```
+
+这组输出确认了三件事：
+
+1. **服务存在**：Binder 类型就是 `miui.hardware.shoulderkey.IShoulderKeyManager`；
+2. **不是肩键注册的**：`mSupportShoulderKey=false`，但服务存在；结合 `support_mi_game_macro=true`，说明是由 `SUPPORT_MIGAMEMACRO` 注册（【名称推断】）；
+3. **MiMacro 是预装系统应用**：`/product/app`，flags 有 `SYSTEM`、没有 `PRIVILEGED`，版本 2.2.17.S。（`dumpsys` 里那几行 `flags=0x0` 是权限条目的 flags，不是 app flags；app flags 是 `[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]`。）
+
+但当前 `mRecordEventStatus=false`、`mInjectEventPids=[]` 只是“没有 listener / 没有调用 `setInjectMotionEventStatus(true)`”的默认态，**不等于注入失败**。下一步必须启动 MiMacro 录制/回放，观察这两个字段是否变化。
 
 ---
 
@@ -169,7 +203,7 @@ adb shell input keyevent 3
 
 ## 4. Redmi K80 / HyperOS 的落地判断
 
-### 4.1 先判断服务是否存在
+### 4.1 服务已确认存在（`zorn` 实机）
 
 【服务端实证】注册条件：
 
@@ -180,8 +214,8 @@ if (ShoulderKeyManager.SUPPORT_SHOULDERKEY
 }
 ```
 
-- K80 没有肩键（【名称推断】，需实机确认），`SUPPORT_SHOULDERKEY` 很可能 false；
-- 是否注册取决于 `SUPPORT_MIGAMEMACRO`；
+- K80 实机 `mSupportShoulderKey=false`（`zorn`，2026-12-09），说明没有按肩键能力注册；
+- 服务仍然存在，结合 `support_mi_game_macro=true`，说明是按 `SUPPORT_MIGAMEMACRO` 注册（【名称推断】）；
 - 如果两者都 false，`getSystemService("shoulderkey")` 返回 `null`，MiMacro 的 `setInjectStatus` 会打印 `inject: ... failed, null`。
 
 ### 4.2 再判断 app 的 feature gate
@@ -202,10 +236,12 @@ if (!FeatureParser.getBoolean("support_mi_game_macro", 0)) {
 | 版本 | 材料 | 判断 |
 |---|---|---|
 | HyperOS 1.0.4（PERIDOT 快照） | 有服务端源码 | 代码层面存在 |
-| HyperOS 2.x | 无 | 【未验证】 |
+| **K80 / `zorn` 实机** | `service list` + `dumpsys` + `device_features` | **服务存在；`mSupportShoulderKey=false`；`support_mi_game_macro=true`** |
+| HyperOS 2.x（其他机型） | 无 | 【未验证】 |
 | HyperOS 3.x | 无 | 【未验证】 |
 
-【未验证】K80 出厂/当前 HyperOS 版本、是否预装 `com.xiaomi.macro`、`support_mi_game_macro` 值、`shoulderkey` 是否注册。**不能仅凭“K80 是小米手机”推断可用。**
+【实机观察】K80 / `zorn` 已确认：`shoulderkey` 已注册、`com.xiaomi.macro` 预装在 `/product/app`、版本 2.2.17.S、`support_mi_game_macro=true`。
+【未验证】K80 当前 HyperOS 版本字符串（本次输出未包含 `ro.mi.os.version.name`）、启动 MiMacro 后注入是否真正生效、目标固件用 package 还是 process 检查。**不能仅凭“服务存在”推断注入已可用。**
 
 ### 4.4 建议的判定顺序
 
@@ -253,22 +289,30 @@ adb shell dumpsys shoulderkey
 ```
 
 期望：
-- 有服务：`shoulderkey: [android.os.IBinder]`；`dumpsys` 以 `SHOULDERKEY MANAGER` 开头；
+- 有服务：`shoulderkey: [miui.hardware.shoulderkey.IShoulderKeyManager]`；`dumpsys` 以 `SHOULDERKEY MANAGER` 开头；
 - 无服务：`service list` 无输出，`dumpsys` 报 `Can't find service: shoulderkey`。
 
-`dumpsys` 关键字段：
+本次 `zorn` 的**默认态**（MiMacro 未运行/未开始录制）：
 
 ```text
 DEBUG=false
-mIsGameMode=true
+mIsGameMode=false
 mSupportShoulderKey=false
-mRecordEventStatus=true
-mInjectEventPids=[12345]
+mRecordEventStatus=false
+mInjectEventPids=[]
 ```
 
-- `mSupportShoulderKey=false` 但服务存在 → 可能是 `SUPPORT_MIGAMEMACRO` 为 true；
+启动 MiMacro 并开始录制/回放后，期望看到：
+
+```text
+mRecordEventStatus=true
+mInjectEventPids=[<MiMacro 的 pid>]
+```
+
+- `mSupportShoulderKey=false` 但服务存在 → 由 `SUPPORT_MIGAMEMACRO` 注册；
 - `mInjectEventPids` 包含 MiMacro 的 pid → 注入开关已生效；
-- `mRecordEventStatus=true` → 录制已开。
+- `mRecordEventStatus=true` → 录制已开；
+- 如果启动后仍为空，检查 `logcat -s ShoulderKeyManager` 是否有 `Not have INJECT_EVENTS permission!`（进程名/包名不匹配），或服务端版本是否另有鉴权。
 
 ### 5.3 应用与 feature
 
@@ -281,6 +325,11 @@ adb shell grep -R "com.xiaomi.macro" /system/etc/permissions /system_ext/etc/per
 adb shell ls /system/etc/device_features /product/etc/device_features 2>/dev/null
 adb shell grep -R "support_mi_game_macro" \
     /system/etc/device_features /product/etc/device_features 2>/dev/null
+```
+
+本次 `zorn` 的实际路径是 `/product/etc/device_features/zorn.xml`（`/system/etc/device_features` 不存在），其中：
+```xml
+<bool name="support_mi_game_macro">true</bool>
 ```
 
 ### 5.4 观察运行时状态
@@ -414,7 +463,7 @@ adb shell dmesg | grep -i avc | grep -i -E "shoulder|binder" | tail -50
 
 ## 8. 结论一句话
 
-**`shoulderkey` 是一条“系统服务 + 硬编码白名单 + 厂商 native 注入”的私有通道；普通第三方 APK 既过不了白名单，也不应依赖它。K80/HyperOS 是否可用必须先实测；Shizuku 不能替代白名单；无 root 的现实路线是 Accessibility 回放，高保真路线是 root/系统集成。**
+**`shoulderkey` 是一条“系统服务 + 硬编码白名单 + 厂商 native 注入”的私有通道；普通第三方 APK 既过不了白名单，也不应依赖它。K80 实机已确认服务存在且 `support_mi_game_macro=true`，但“能否真正注入”还要启动 MiMacro 录制/回放验证；Shizuku 不能替代白名单；无 root 的现实路线是 Accessibility 回放，高保真路线是 root/系统集成。**
 
 ---
 
@@ -428,6 +477,13 @@ adb shell dmesg | grep -i avc | grep -i -E "shoulder|binder" | tail -50
 - `/home/user/src/com_xiaomi_macro_MainService.java:283, 324, 335, 359, 384`
 - `/home/user/src/com_xiaomi_macro_MacroInputManager.java:11, 44, 60`
 - `/home/user/src/com_xiaomi_macro_using_UsingMacroThread.java:148, 150, 212, 214, 217`
+
+### 实机（2026-12-09，`zorn`）
+
+- `adb shell service list | grep -i shoulder`
+- `adb shell dumpsys shoulderkey`
+- `adb shell dumpsys package com.xiaomi.macro`
+- `adb shell grep -R support_mi_game_macro /product/etc/device_features`
 
 ### 服务端
 
