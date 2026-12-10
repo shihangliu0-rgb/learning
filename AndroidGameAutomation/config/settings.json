@@ -1,0 +1,7 @@
+{
+  "adb_path": "adb",
+  "default_device": null,
+  "screenshot_dir": "logs/screenshots",
+  "timeout_ms": 5000,
+  "retry_count": 3
+}

@@ -1,0 +1,35 @@
+# Python virtual environment
+.venv/
+.venv3/
+venv/
+ENV/
+
+# Local libraries
+.local/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/*.log
+logs/screenshots/
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# APK (binary file, large)
+*.apk

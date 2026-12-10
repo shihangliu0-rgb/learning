@@ -1,0 +1,15 @@
+# Android 游戏视觉自动化工具依赖
+# 注意：需要系统安装 libGL.so.1 才能使用 PySide6
+# 如果没有 libGL，请使用 Pygame 作为 GUI 框架
+
+# GUI 框架（选择其一）
+# PySide6==6.12.1  # 需要 libGL.so.1
+pyside6==6.12.1
+
+# 图像处理
+opencv-python-headless==5.1.0
+numpy==2.4.6
+Pillow==13.0.0
+
+# 其他
+pygame==2.6.1  # 备选 GUI 框架
