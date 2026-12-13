@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waste Sorting Robot · Live 3D Demo</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#eaf4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8h3l2-3h6l2 3h3"/><path d="M6 8v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><circle cx="12" cy="13" r="2.6"/>
+      </svg>
+    </div>
+    <div class="hgroup">
+      <b>Waste Sorting Robot · Live 3D Demo</b>
+      <span>Linux-Based Intelligent Waste Sorting Robot</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="chip" id="chipStatus"><i></i>BELT RUNNING</div>
+  </header>
+
+  <div id="stage">
+    <div id="view">
+      <canvas id="scene"></canvas>
+      <div class="vignette"></div>
+
+      <div class="headline">
+        <em>Demo scene</em>
+        <h1>Robot sorting waste on a conveyor belt</h1>
+        <p>Drag to orbit · scroll to zoom. Camera, AI recognition, Linux control and the robotic arm work as one sorting cell.</p>
+      </div>
+
+      <div class="dock">
+        <button id="btnPlay">Pause</button>
+        <button id="btnTour">Auto tour</button>
+        <button id="btnReset">Reset</button>
+      </div>
+      <div class="hint">Drag to rotate · Scroll to zoom</div>
+    </div>
+
+    <aside>
+      <div>
+        <div class="panel-label">Working principle · <b>live</b></div>
+        <ul id="steps">
+          <li><b>1</b>Waste moves along the belt</li>
+          <li><b>2</b>Camera takes an image</li>
+          <li><b>3</b>Vision system identifies the type</li>
+          <li><b>4</b>Linux controller plans the motion</li>
+          <li><b>5</b>Robotic arm picks the item</li>
+          <li><b>6</b>Item placed in the correct bin</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="panel-label">Camera feed</div>
+        <div class="feed-wrap">
+          <canvas id="feed"></canvas>
+          <div id="bbox"><span id="bboxLabel">PLASTIC</span></div>
+          <div class="feed-top"><span>CAM-01 / VISION</span><span id="feedConf">—</span></div>
+          <div class="feed-bottom"><span>OBJECT</span><span id="feedClass">—</span></div>
+        </div>
+        <div class="detect-line">
+          <div>
+            <div class="k">DETECTED CLASS</div>
+            <div id="feedClassBig" style="display:none"></div>
+          </div>
+          <span id="phaseTxt">SEARCHING</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-label">Items sorted</div>
+        <div class="bins">
+          <div class="bin"><i style="background:#f0b46a"></i><span>PAPER</span><b id="cnt-paper">0</b></div>
+          <div class="bin"><i style="background:#4fc3f7"></i><span>PLASTIC</span><b id="cnt-plastic">0</b></div>
+          <div class="bin"><i style="background:#c3cfdc"></i><span>METAL</span><b id="cnt-metal">0</b></div>
+          <div class="bin"><i style="background:#3ddcc8"></i><span>GLASS</span><b id="cnt-glass">0</b></div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>Items processed</span>
+        <span><b id="cycleCount">0</b></span>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>/*__THREE__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
