@@ -6,7 +6,7 @@ os.chdir(os.path.join(os.path.dirname(__file__), ".."))
 from pptx import Presentation
 from pptx.util import Inches
 from theme import W, H
-from slides import BUILDERS, set_alpha_ring  # noqa
+from slides2 import BUILDERS  # noqa
 
 OUT = "Linux-Based Intelligent Waste Sorting Robot.pptx"
 
@@ -30,28 +30,29 @@ def main():
 
 
 NOTES = {
- 1: "Good morning everyone. Today I will introduce a Linux-based intelligent waste sorting robot. "
-    "It is an automated solution for waste classification.",
- 2: "Why do we need it? Waste is increasing every day. Manual sorting is slow, dirty and sometimes "
-    "dangerous. This robot protects the environment, sorts waste by type, reduces manual labour "
-    "and improves sorting efficiency.",
- 3: "The machine has six main parts: a camera, a conveyor belt, a Linux controller, a robotic arm, "
-    "sensors and collection bins. The Linux controller is the centre of the system.",
- 4: "This is how it works. Waste is placed on the belt. The camera takes an image. "
-    "The vision system identifies the waste type. The Linux controller plans the movement. "
-    "The robotic arm picks up the item and puts it into the correct bin. One cycle takes about two seconds.",
- 5: "Linux is the operating system of the robot. It controls the hardware, processes sensor data, "
-    "coordinates the components, supports image recognition and manages the whole operation. "
-    "It is open source, stable and flexible.",
- 6: "The robot can be used in recycling centres, smart cities, public waste collection and "
-    "industrial waste management. It saves labour, improves efficiency, reduces errors and "
-    "supports environmental protection.",
- 7: "There are still challenges: recognition is difficult, waste has many shapes and sizes, "
-    "accuracy and maintenance cost are issues. In the future we will see smarter AI, faster sorting, "
-    "better robot control and smarter waste management systems.",
- 8: "To conclude: the camera, the belt and the robotic arm form one automatic sorting cell, "
-    "and Linux is the centre that connects everything. This machine makes waste sorting faster, "
-    "safer and greener. Thank you for listening!",
+ 1: "Good morning everyone. Today I will talk about a Linux-based intelligent waste sorting robot.",
+ 2: "The presentation has four parts: introduction, structure, technology and summary.",
+ 3: "Section one is the introduction.",
+ 4: "The robot does three things. It sees the waste with a camera, it thinks with a Linux computer, "
+    "and it acts with a robotic arm. One item takes about two seconds, and the machine can work all day.",
+ 5: "The machine has six main parts: camera, conveyor belt, Linux controller, robotic arm, sensors "
+    "and collection bins.",
+ 6: "The robotic arm has six joints. Each joint has a motor and an angle sensor. It can reach the belt "
+    "and all four bins, and it carries about three kilograms.",
+ 7: "The camera is the eye of the robot. It is fixed above the belt and takes about thirty pictures "
+    "every second. All pictures go to the Linux computer.",
+ 8: "Section two explains the technology.",
+ 9: "How does the arm know where to go? First, vision gives one target point. Second, the controller "
+    "calculates the shoulder, elbow and wrist angles. This is called inverse kinematics. Third, the "
+    "motors turn to these angles and the gripper arrives above the bottle.",
+ 10: "For recognition, the camera sends a picture. The computer finds the shape, colour and size, and an "
+     "AI model chooses the waste class: paper, plastic, metal or glass. The result goes to the controller.",
+ 11: "For grasping, sensors give the exact position. The fingers open wider than the object, then close. "
+     "A force sensor stops at the right pressure, so soft waste is not crushed.",
+ 12: "Section three, the summary.",
+ 13: "In summary, this robot solves four problems: less manual labour, higher efficiency, fewer human "
+     "errors and better recycling.",
+ 14: "Thank you for listening. I am happy to answer your questions.",
 }
 
 if __name__ == "__main__":
