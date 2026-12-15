@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05060f">
+<title>NEBULA · 未来超级城市</title>
+<style>
+:root{
+  --ink:#eaf0ff; --muted:#93a1c4; --dim:#65739a;
+  --glass:rgba(10,14,32,.56); --glass2:rgba(14,19,42,.78); --line:rgba(150,185,255,.16); --line2:rgba(150,185,255,.30);
+  --cyan:#6fe3ff; --violet:#b48bff; --amber:#ffb86b; --ok:#7ff0c0;
+  --r:14px; --font:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#04050d;color:var(--ink);font-family:var(--font)}
+canvas#gl{position:fixed;inset:0;display:block;width:100%;height:100%;outline:none;touch-action:none}
+button{font-family:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* ---------- loading ---------- */
+#loading{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:radial-gradient(120% 90% at 50% 60%,#0c1330 0%,#05060f 62%,#020308 100%);transition:opacity .9s ease}
+#loading.done{opacity:0;pointer-events:none}
+#loading .logo{font-size:clamp(38px,7vw,76px);font-weight:200;letter-spacing:.42em;padding-left:.42em;
+  background:linear-gradient(100deg,#9fe8ff 0%,#cfd6ff 38%,#e7b8ff 70%,#ffcf9e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 60px rgba(120,170,255,.25)}
+#loading .sub{color:var(--muted);letter-spacing:.34em;font-size:12px;text-transform:uppercase}
+#loading .bar{width:min(360px,62vw);height:2px;background:rgba(140,170,255,.16);border-radius:2px;overflow:hidden;position:relative}
+#loading .bar i{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#5fd8ff,#b48bff);transition:width .35s ease;border-radius:2px;box-shadow:0 0 14px rgba(120,200,255,.8)}
+#loading .step{font-size:12px;color:var(--dim);letter-spacing:.12em;min-height:16px}
+#loading .err{max-width:520px;text-align:center;color:#ff9b9b;font-size:13px;line-height:1.7;padding:0 20px}
+
+/* ---------- HUD shell ---------- */
+#hud{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;transition:opacity 1s ease .2s}
+#hud.on{opacity:1}
+#hud > *{pointer-events:auto}
+
+/* brand */
+#brand{position:absolute;left:26px;top:22px;pointer-events:none;user-select:none}
+#brand h1{margin:0;font-size:22px;font-weight:300;letter-spacing:.40em;line-height:1;color:#f2f6ff;text-shadow:0 0 26px rgba(110,170,255,.55)}
+#brand h1 span{background:linear-gradient(90deg,#9fe8ff,#c9b4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#brand p{margin:8px 0 0;font-size:11px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase}
+#brand .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);margin-right:8px;vertical-align:1px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* top-right cluster */
+#topbar{position:absolute;right:22px;top:20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:70vw}
+.pill{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);font-size:12.5px;letter-spacing:.08em;
+  cursor:pointer;transition:border-color .2s,background .2s,transform .15s,color .2s;white-space:nowrap;user-select:none}
+.pill:hover{border-color:var(--line2);background:rgba(24,32,66,.72)}
+.pill:active{transform:scale(.97)}
+.pill.active{border-color:rgba(120,215,255,.65);color:#d9f4ff;background:rgba(28,70,110,.55);box-shadow:0 0 22px rgba(90,180,255,.22) inset,0 0 16px rgba(90,180,255,.18)}
+.pill svg{width:15px;height:15px;flex:none;opacity:.9}
+.pill .sw{width:30px;height:16px;border-radius:10px;background:rgba(120,150,220,.25);position:relative;transition:background .25s}
+.pill .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#cfe0ff;transition:transform .25s,background .25s}
+.pill[data-on="1"] .sw{background:rgba(100,200,255,.5)}
+.pill[data-on="1"] .sw::after{transform:translateX(14px);background:#fff}
+.pill[data-on="0"] .sw::after{transform:translateX(0)}
+#qbadge{font-size:11px;color:var(--dim);letter-spacing:.1em;padding:0 4px;user-select:none;pointer-events:none}
+#qbadge b{color:var(--muted);font-weight:500}
+
+/* bottom mode switcher */
+#modes{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;
+  background:var(--glass2);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 44px rgba(0,0,0,.45)}
+#modes button{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;border:1px solid transparent;background:transparent;
+  color:var(--muted);font-size:13px;letter-spacing:.1em;cursor:pointer;transition:all .22s;white-space:nowrap}
+#modes button svg{width:16px;height:16px}
+#modes button:hover{color:var(--ink)}
+#modes button.active{color:#061021;background:linear-gradient(135deg,#8fe6ff,#b9a4ff 70%,#ffc38f);font-weight:600;box-shadow:0 0 26px rgba(130,190,255,.45)}
+#modes button .k{font-size:10px;opacity:.55;margin-left:2px;letter-spacing:.05em}
+
+/* hint bar bottom-left */
+#hint{position:absolute;left:26px;bottom:28px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);letter-spacing:.06em;
+  pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.9);max-width:300px;line-height:1.75}
+#hint b{color:#dbe6ff;font-weight:500;background:rgba(140,180,255,.14);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin:0 2px;font-size:11px}
+
+/* side panels */
+.panel{position:absolute;border-radius:var(--r);background:var(--glass2);border:1px solid var(--line);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 60px rgba(0,0,0,.5);overflow:hidden}
+.panel .ph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.panel .ph h3{margin:0;font-size:13px;font-weight:500;letter-spacing:.24em;color:#dbe6ff;text-transform:uppercase}
+.panel .ph .x{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:14px;line-height:1}
+.panel .ph .x:hover{color:#fff;border-color:var(--line2)}
+
+/* building index */
+#index{left:22px;top:96px;width:292px;max-height:calc(100vh - 210px);display:flex;flex-direction:column}
+#indexList{overflow:auto;padding:8px 8px 10px;scrollbar-width:thin;scrollbar-color:rgba(140,170,255,.3) transparent}
+#indexList::-webkit-scrollbar{width:5px}
+#indexList::-webkit-scrollbar-thumb{background:rgba(140,170,255,.28);border-radius:4px}
+.igrp{font-size:10px;letter-spacing:.22em;color:var(--dim);padding:10px 8px 5px;text-transform:uppercase}
+.iitem{display:flex;align-items:center;gap:10px;width:100%;padding:8px 9px;border-radius:9px;border:1px solid transparent;background:transparent;
+  color:var(--ink);cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.iitem:hover{background:rgba(110,160,255,.10);border-color:var(--line)}
+.iitem.sel{background:rgba(90,190,255,.14);border-color:rgba(120,215,255,.45)}
+.iitem .num{font-size:10px;color:var(--dim);width:22px;flex:none;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.iitem .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;letter-spacing:.04em}
+.iitem .ht{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.iitem .ht i{font-style:normal;color:var(--dim);font-size:10px;margin-left:2px}
+
+/* info card */
+#info{right:22px;bottom:84px;width:322px;transform:translateY(14px);opacity:0;transition:opacity .35s,transform .35s;pointer-events:none}
+#info.on{opacity:1;transform:none;pointer-events:auto}
+#info .body{padding:16px 18px 16px}
+#info .tag{display:inline-block;font-size:10px;letter-spacing:.2em;color:var(--cyan);border:1px solid rgba(110,220,255,.35);border-radius:999px;padding:3px 9px;margin-bottom:10px;text-transform:uppercase}
+#info h2{margin:0;font-size:20px;font-weight:500;letter-spacing:.08em;line-height:1.3}
+#info .en{font-size:11px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase;margin-top:5px}
+#info .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0 13px}
+#info .stat{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:rgba(120,160,255,.05)}
+#info .stat b{display:block;font-size:17px;font-weight:500;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#f2f6ff}
+#info .stat b i{font-style:normal;font-size:11px;color:var(--muted);margin-left:2px}
+#info .stat span{display:block;font-size:10px;color:var(--dim);letter-spacing:.14em;margin-top:3px;text-transform:uppercase}
+#info p{margin:0 0 14px;font-size:12.5px;line-height:1.8;color:#c0cbe6;letter-spacing:.02em}
+#info .acts{display:flex;gap:8px}
+#info .acts button{flex:1;height:36px;border-radius:10px;border:1px solid var(--line2);background:rgba(110,170,255,.12);color:#e6f0ff;font-size:12.5px;letter-spacing:.1em;cursor:pointer;transition:all .18s}
+#info .acts button:hover{background:rgba(110,190,255,.26);border-color:rgba(140,220,255,.6)}
+#info .acts button.primary{background:linear-gradient(135deg,rgba(120,215,255,.9),rgba(170,150,255,.9));color:#06101f;font-weight:600;border-color:transparent}
+#info .acts button.primary:hover{filter:brightness(1.12)}
+
+/* help */
+#help{right:22px;top:76px;width:300px;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .3s;pointer-events:none}
+#help.on{opacity:1;transform:none;pointer-events:auto}
+#help .body{padding:12px 16px 14px;font-size:12px;color:#c0cbe6;line-height:1.95}
+#help .row{display:flex;justify-content:space-between;gap:10px}
+#help .row span:first-child{color:var(--muted)}
+#help kbd{font-family:inherit;font-size:11px;background:rgba(140,180,255,.14);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#e6f0ff}
+
+/* walk HUD */
+#crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:none;opacity:0;transition:opacity .3s}
+#crosshair::before,#crosshair::after{content:"";position:absolute;background:rgba(230,242,255,.85);box-shadow:0 0 8px rgba(140,200,255,.9)}
+#crosshair::before{left:8px;top:0;width:2px;height:18px}
+#crosshair::after{top:8px;left:0;height:2px;width:18px}
+body.walk #crosshair{opacity:.85}
+body.walk #hint{opacity:0}
+#walkHint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);padding:9px 18px;border-radius:999px;background:var(--glass2);
+  border:1px solid var(--line);font-size:12px;color:#cfdcf8;letter-spacing:.08em;display:none;white-space:nowrap;backdrop-filter:blur(14px)}
+body.walk #walkHint{display:block}
+#walkHint b{color:#fff;font-weight:500}
+
+/* toast */
+#toast{position:absolute;left:50%;top:86px;transform:translate(-50%,-10px);padding:9px 20px;border-radius:999px;background:var(--glass2);
+  border:1px solid var(--line2);font-size:12.5px;letter-spacing:.1em;color:#e6f0ff;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* tour progress */
+#tourbar{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);display:none;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;color:var(--muted);
+  background:var(--glass2);border:1px solid var(--line);padding:7px 16px;border-radius:999px;backdrop-filter:blur(12px)}
+body.tour #tourbar{display:flex}
+#tourbar i{display:block;width:120px;height:2px;background:rgba(140,170,255,.18);border-radius:2px;overflow:hidden}
+#tourbar i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#6fe3ff,#b48bff)}
+
+/* fade helper for cinematic letterbox when tour */
+#bars::before,#bars::after{content:"";position:fixed;left:0;right:0;height:0;background:#000;z-index:15;transition:height .6s ease;pointer-events:none}
+#bars::before{top:0}#bars::after{bottom:0}
+body.tour #bars::before,body.tour #bars::after{height:6.5vh}
+
+@media (max-width:860px){
+  #brand h1{font-size:16px}#brand p{display:none}
+  #topbar{max-width:calc(100vw - 44px);top:12px;right:12px}
+  .pill{padding:0 10px;font-size:11px;height:32px}
+  #brand{left:14px;top:14px}
+  #hint{display:none}
+  #modes{bottom:14px}#modes button{padding:0 12px;font-size:12px}#modes button .k{display:none}
+  #info{right:12px;left:12px;width:auto;bottom:70px}
+  #index{left:12px;width:min(280px,calc(100vw - 24px));top:64px;max-height:52vh}
+  #help{right:12px;top:56px;width:min(280px,calc(100vw - 24px))}
+  #tourbar,#walkHint{bottom:70px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="NEBULA 未来超级城市三维场景"></canvas>
+<div id="bars"></div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="brand">
+    <h1>NEB<span>A</span>LA</h1>
+    <p><span class="dot"></span>未来超级城市 · 实时 3D 建筑可视化</p>
+  </div>
+
+  <div id="topbar">
+    <span id="qbadge">画质 <b id="qtext">—</b></span>
+    <button class="pill" id="btnEnv" title="昼夜灯光切换 (N)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <span id="envLabel">蓝调时刻</span><span class="sw" data-on="0"></span>
+    </button>
+    <button class="pill" id="btnTour" title="摄像机自动巡演 (T)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h11v10H4z"/><path d="m15 10 5-3v10l-5-3"/></svg>
+      <span>自动巡演</span>
+    </button>
+    <button class="pill" id="btnOrbit" title="环绕当前建筑 (O)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>
+      <span>自动环绕</span>
+    </button>
+    <button class="pill" id="btnIndex" title="建筑索引 (I)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg>
+      <span>建筑索引</span>
+    </button>
+    <button class="pill" id="btnHelp" title="操作帮助 (?)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <!-- building index -->
+  <aside class="panel" id="index">
+    <div class="ph"><h3>建筑索引</h3><button class="x" data-close="index">✕</button></div>
+    <div id="indexList"></div>
+  </aside>
+
+  <!-- info card -->
+  <aside class="panel" id="info">
+    <div class="ph"><h3>建筑信息</h3><button class="x" id="infoClose">✕</button></div>
+    <div class="body">
+      <span class="tag" id="infoTag">LANDMARK</span>
+      <h2 id="infoName">—</h2>
+      <div class="en" id="infoEn">—</div>
+      <div class="stats">
+        <div class="stat"><b id="infoH">—<i>m</i></b><span>建筑高度</span></div>
+        <div class="stat"><b id="infoF">—<i>层</i></b><span>估算楼层</span></div>
+        <div class="stat"><b id="infoD">—<i>m</i></b><span>距市中心</span></div>
+      </div>
+      <p id="infoDesc">—</p>
+      <div class="acts">
+        <button class="primary" id="infoFocus">聚焦观察</button>
+        <button id="infoWalk">漫游至此</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- help -->
+  <aside class="panel" id="help">
+    <div class="ph"><h3>操作指南</h3><button class="x" data-close="help">✕</button></div>
+    <div class="body">
+      <div class="row"><span>旋转视角</span><span>鼠标左键拖动 / 单指滑动</span></div>
+      <div class="row"><span>缩放</span><span>滚轮 / 双指捏合</span></div>
+      <div class="row"><span>平移</span><span>鼠标右键拖动</span></div>
+      <div class="row"><span>查看建筑</span><span>单击建筑 · 高亮并显示信息</span></div>
+      <div class="row"><span>总览 / 观察 / 漫游</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span></div>
+      <div class="row"><span>第一人称</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + 鼠标 · <kbd>Shift</kbd> 加速</span></div>
+      <div class="row"><span>昼夜切换</span><span><kbd>N</kbd></span></div>
+      <div class="row"><span>自动巡演</span><span><kbd>T</kbd></span></div>
+      <div class="row"><span>自动环绕</span><span><kbd>O</kbd></span></div>
+      <div class="row"><span>建筑索引</span><span><kbd>I</kbd></span></div>
+      <div class="row"><span>复位视角</span><span><kbd>R</kbd></span></div>
+    </div>
+  </aside>
+
+  <!-- bottom mode switcher -->
+  <nav id="modes">
+    <button data-mode="overview" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20V10l5-4v14M12 20V4l7 5v11"/></svg>城市总览<span class="k">1</span></button>
+    <button data-mode="inspect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2M11 8v6M8 11h6"/></svg>建筑观察<span class="k">2</span></button>
+    <button data-mode="walk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.5-6.5L9 11l2-5 3.5 3 3 1M11.5 14.5 15 21M9 11l-3 3"/></svg>第一人称漫游<span class="k">3</span></button>
+  </nav>
+
+  <div id="hint">
+    <div><b>拖动</b>旋转 · <b>滚轮</b>缩放 · <b>右键</b>平移</div>
+    <div><b>单击建筑</b>查看信息与高亮 · 双击聚焦</div>
+  </div>
+  <div id="walkHint"><b>W A S D</b> 移动 · 鼠标观察 · <b>Shift</b> 加速 · <b>R</b> 回到广场 · <b>Esc</b> 退出</div>
+  <div id="crosshair"></div>
+  <div id="tourbar"><span>自动巡演</span><i><b id="tourFill"></b></i><span id="tourStep">01 / 06</span></div>
+  <div id="toast"></div>
+</div>
+
+<!-- loading -->
+<div id="loading">
+  <div class="logo">NEBULA</div>
+  <div class="sub">Future Supercity · Real-time 3D</div>
+  <div class="bar"><i id="loadBar"></i></div>
+  <div class="step" id="loadStep">初始化渲染器…</div>
+  <div class="err hidden" id="loadErr"></div>
+</div>
+
+<script>/*__NEBULA_BUNDLE__*/</script>
+</body>
+</html>
