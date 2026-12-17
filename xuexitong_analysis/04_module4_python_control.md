@@ -39,6 +39,8 @@ npm install frida-java-bridge
 
 ### A.2 用 Python attach 已运行进程
 
+`frida_run_agent.py` 接受进程名或数字 PID。部分设备/Frida 版本的进程显示名可能与包名不同，甚至 `com.chaoxing.mobile` 名称会解析到子进程；先用 `adb shell pidof -s <package>` 和 `adb shell ps -A` 确认 PID，再把数字 PID 传给 `--process`。收到实机验证记录后，脚本已增加 `session.on("detached", ...)` 事件处理，目标进程退出时会结束等待循环；该修改未在手机上复测。
+
 `frida_run_agent.py` 用法：
 
 ```bash

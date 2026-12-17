@@ -10,7 +10,7 @@ import argparse
 import json
 import signal
 import sys
-import time
+import threading
 from pathlib import Path
 
 import frida
@@ -58,6 +58,14 @@ def main() -> int:
         process_target = int(args.process) if args.process.isdigit() else args.process
         session = device.attach(process_target)
 
+    stopped = threading.Event()
+
+    def on_detached(reason, crash):
+        print(json.dumps({"session_detached": str(reason), "crash": crash}, ensure_ascii=False, default=str), flush=True)
+        stopped.set()
+
+    session.on("detached", on_detached)
+
     source = args.agent.read_text(encoding="utf-8")
     script = session.create_script(source, name=args.agent.name)
     script.on("message", on_message)
@@ -76,17 +84,13 @@ def main() -> int:
         device.resume(spawned_pid)
         print(json.dumps({"spawned_pid": spawned_pid, "package": args.spawn}), flush=True)
 
-    stopping = False
-
     def stop(_signum, _frame):
-        nonlocal stopping
-        stopping = True
+        stopped.set()
 
     signal.signal(signal.SIGINT, stop)
     signal.signal(signal.SIGTERM, stop)
     try:
-        while not stopping:
-            time.sleep(0.25)
+        stopped.wait()
     finally:
         try:
             script.unload()

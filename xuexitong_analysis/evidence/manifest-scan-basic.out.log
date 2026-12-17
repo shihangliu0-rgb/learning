@@ -1,0 +1,5 @@
+APK: <USER_HOME>\Desktop\linux����\apk\ѧϰͨ.apk
+SHA-256: 8b8200bd4b93f53d2c8a6af698652bb19bc691df7f549e6332a4cea77db58c2f  size=270767660 bytes
+Package: com.chaoxing.mobile  version=7.0.7 (10998)  targetSdk=31
+Application: {'name': 'com.secneo.apkwrapper.AW', 'appComponentFactory': 'com.secneo.apkwrapper.AP', 'usesCleartextTraffic': 'true', 'allowBackup': 'false', 'largeHeap': 'true', 'extractNativeLibs': 'true', 'requestLegacyExternalStorage': 'true', 'debuggable': None, 'process': None}
+Permissions: 85; DEX: <filter object at 0x000002DAAE813B50>; SO: 138

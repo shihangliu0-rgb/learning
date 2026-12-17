@@ -1,0 +1,45 @@
+学习通实机验证：相关 ActivityManager exit-info 摘要
+来源：adb shell dumpsys activity exit-info com.chaoxing.mobile
+采集时间：2026-12-17 23:13（UTC+8，以手机上的原始记录为准）；仅摘录本报告相关的 com.chaoxing.mobile 记录
+
+说明：run6 使用的是临时测试 App org.example.locationlab，正常存活，未产生崩溃/退出记录。
+
+========================================================================
+PID 8274 — run4：提供的 frida_run_agent.py --spawn com.chaoxing.mobile 加载 agent_sysprobe.js 后（resume 后退出）
+========================================================================
+        ApplicationExitInfo #3:
+          timestamp=2026-12-17 23:03:33.491 pid=8274 realUid=10330 packageUid=10330 definingUid=10330 user=0
+          process=com.chaoxing.mobile reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=11
+          importance=100 pss=0.00 rss=0.00 state=empty trace=null
+          description=crash
+          anrInfo=null
+
+========================================================================
+PID 8534 — 补充对照 PID 8534 的退出由 run5 attach 触发：先无脚本 spawn 存活，再对 8534 执行 attach（见 run5 错误日志）
+========================================================================
+        ApplicationExitInfo #1:
+          timestamp=2026-12-17 23:04:37.933 pid=8534 realUid=10330 packageUid=10330 definingUid=10330 user=0
+          process=com.chaoxing.mobile reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 state=72 bytes trace=null
+          description=null
+          anrInfo=null
+
+========================================================================
+PID 9341 — 补充对照：spawn 后加载仅 send() 的最小非 Java 脚本，resume 后约 0.6 秒退出（该对照没有保存独立的 stdout 日志文件，见 01.md §4.3 步骤 7）
+========================================================================
+        ApplicationExitInfo #0:
+          timestamp=2026-12-17 23:05:01.187 pid=9341 realUid=10330 packageUid=10330 definingUid=10330 user=0
+          process=com.chaoxing.mobile reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=11
+          importance=100 pss=0.00 rss=0.00 state=empty trace=null
+          description=crash
+          anrInfo=null
+
+========================================================================
+PID 21816 — run4 的 device.spawn 触发系统强制停止旧主进程；这是 Frida spawn 的前置动作，不是崩溃
+========================================================================
+        ApplicationExitInfo #4:
+          timestamp=2026-12-17 23:03:31.096 pid=21816 realUid=10330 packageUid=10330 definingUid=10330 user=0
+          process=com.chaoxing.mobile reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=221MB rss=185MB state=empty trace=null
+          description=stop com.chaoxing.mobile due to from process:8092
+          anrInfo=null

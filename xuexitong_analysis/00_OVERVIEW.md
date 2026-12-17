@@ -13,32 +13,36 @@
 | `03_module3_interface_spec.md` | 目标系统服务接口规格表（Manifest 权限 → Manager → AIDL → binder 事务号 → 返回类型 → 用途 → 是否有后端二次校验） | Module 3 |
 | `04_module4_python_control.md` | Python 控制方案：Option A（frida-python 驱动，推荐）+ Option B（模拟 Binder 服务，原理展开） | Module 4 |
 | `05_module5_risk_checklist.md` | 风险与验证清单：本地显示字段 / 会被上传并二次校验的字段 / 强校验项 | Module 5 |
-| `scripts/manifest_scan.py` | androguard 静态扫描：Manifest、权限、组件、SO、DEX 字符串指纹 | Module 1 辅助 |
+| `06_device_validation_record.md` | 用户提供的 2026-12-17 Windows/Redmi 实机验证记录；区分静态扫描成功与学习通注入失败 | 验证补充 |
+| `evidence/` | 脱敏后的 manifest JSON、控制台日志、Frida attach/spawn 日志及 tombstone 摘要 | 验证证据 |
 | `scripts/frida/agent_sysprobe.ts` | Frida 17 系统 Manager 观察 agent（默认只读；lab 返回值替换有测试包名门禁） | Modules 2/4 |
 | `scripts/frida/agent_bridge.ts` | JSBridge 观察模板（需用本 APK REA 输出填入类名） | Module 2 |
 | `scripts/frida_run_agent.py` / `scripts/frida/build_agents.sh` | Python 驱动 Frida + 编译脚本 | Module 4 |
-| `scripts/manifest_scan.py` | 纯 Python（androguard）静态扫描辅助：权限/组件/SDK 指纹/字符串扫描 | — |
 
 ## 先说清楚一件事：本次证据的可信度边界
 
-你仓库里的 `学习通.apk` 是 **Git LFS 指针**（134 字节文本，指向 270,767,660 字节的对象）。本沙箱的出网白名单里没有 `github-cloud.githubusercontent.com`（LFS media host），所以我**没能把真正的 APK 拉到本地**，也就**没有对你这一个版本做第一手的 dex 级扫描**。
+当前共享 checkout 中的 `学习通.apk` 仍是 **134 字节 Git LFS 指针**（对象大小 270,767,660 字节），真实 APK 没有进入这个工作区。本沙箱无法访问 LFS media host，因此没有在此环境直接扫描 APK。
+
+用户随后提供了另一台 Windows 主机上的扫描输出和 Redmi 实机验证记录：报告称被扫描 APK 的大小与 SHA-256 **匹配仓库 LFS 指针**，静态扫描结果为 7.0.7 / 10998；相关 JSON 与日志已放在 `evidence/`。这些数据在本仓库标记为**【用户提供的实机记录，当前环境未独立复现】**。Frida agent 在自建 LocationLab 上据报告通过；对学习通本身未能安装 hooks。完整叙述见 `06_device_validation_record.md`。
 
 因此本目录的结论按以下三级证据标注，阅读时请先看标签：
 
 | 标签 | 含义 | 依据 |
 |---|---|---|
 | **【AOSP实证】** | Android Framework 侧事实（服务名、AIDL 接口、方法签名、事务号） | 直接从 `aosp-mirror/platform_frameworks_base` 的 `.aidl` 源码核对（本次实取） |
-| **【第三方公开分析】** | 关于学习通自身的结论（包名、加固、SDK 清单、桥协议名、签名链、类名） | 来自公开仓库：`huzhihai0-sudo/xuexitong-android-reverse-analysis`（REA 6.10.1 + JADX 对 7.0.6 的静态报告）、`qcxs/chaoxing`（文档）、`qcxs/study_hooks`（LSPosed 源码）。**它们是别人做的、针对 7.0.6/6.7.4 等版本的分析，不是我对你这份 APK 的验证** |
-| **【推断/待你本地验证】** | 由包名、SDK 归属、AOSP 行为推断，需要在你的 APK 上用 `scripts/manifest_scan.py` 或 REA 命令确认 | — |
+| **【用户提供实机记录】** | 在验证者另一台 Windows 主机上对哈希匹配的 APK 运行扫描，以及 Redmi 测试手机的观察 | 附件 `01.md` 与脱敏副本 `06_device_validation_record.md`、`evidence/`；当前沙箱未独立复现，且动态 hook 未在学习通上安装成功 |
+| **【第三方公开分析】** | 关于学习通自身的结论（桥协议名、签名链、类名等） | 来自 `huzhihai0-sudo/xuexitong-android-reverse-analysis`、`qcxs/chaoxing`、`qcxs/study_hooks`。它们针对各自版本，不能直接等同本版本验证 |
+| **【推断/待验证】** | 由 SDK、AOSP 行为或静态特征推断；需进一步 REA/手机确认 | — |
 
 凡是写「你本地要跑 XXX 确认」的地方，都已经给出了确切命令，你跑完把输出贴回来即可收敛成第一手结论。
 
-## 你这份 APK 的基本画像（来自 LFS 指针 + 第三方报告）
+## 你这份 APK 的基本画像（区分用户提供扫描与第三方报告）
 
-- 指针声明大小：**270,767,660 字节**（≈258.2 MiB）。仓库名、文件名与「学习通」一致。
-- 第三方对 **7.0.6（270,724,998 字节）** 的静态报告：包名 `com.chaoxing.mobile`，versionName 7.0.6，versionCode 10997，minSdk 23，targetSdk 31。【第三方公开分析】
-- 加固：**梆梆安全 `com.secneo.apkwrapper`**（`Application` 被替换为 `com.secneo.apkwrapper.AW`），dex 运行时解密；138 个 `arm64-v8a` SO 中约 97 个 ELF 解析失败。【第三方公开分析】
-- 关键第三方 SDK（同样的公开报告与 qcxs 文档）：百度定位/地图/语音、声网 Agora RTC、云从人脸活体、听云 APK 监控、友盟、xCrash/uCrash、MIXML/阿里等；推送接入了华为 HMS、小米、OPPO、vivo、魅族、荣耀等厂商通道。【第三方公开分析】
+- LFS 指针声明大小：**270,767,660 字节**（≈258.2 MiB），SHA-256 `8b8200bd4b93f53d2c8a6af698652bb19bc691df7f549e6332a4cea77db58c2f`。用户提供的扫描记录称真实 APK 与该指针 hash/size 一致；APK 二进制本身仍未进入当前 checkout。
+- 用户提供的另一环境静态扫描结果：包名 `com.chaoxing.mobile`、7.0.7 / 10998、minSdk 23、targetSdk 31；85 权限、138 个 arm64-v8a SO、扫描到 `classes.dex`，Application 为 `com.secneo.apkwrapper.AW`、appComponentFactory 为 `com.secneo.apkwrapper.AP`。标签：**【用户提供实机记录，未在本沙箱重跑】**。
+- 同一记录里 `--strings` 对封装 dex 只命中 `com.secneo.apkwrapper.AW`，其余预设关键词为 0；这不代表业务层没有相关 API，说明静态字符串池受加固限制。
+- 更早公开的第三方报告针对 **7.0.6（270,724,998 字节）**，是版本不同的交叉参考，不能替代用户提供的 7.0.7 扫描结果。【第三方公开分析】
+- 百度定位/地图/语音、Agora、云从、听云、友盟、xCrash/uCrash、厂商推送等 SDK 结论仍来自第三方报告与 qcxs 文档；需以本版资源/运行行为进一步验证。【第三方公开分析】
 - 反注入：`libmsaoaidsec.so` 的 `INIT_ARRAY` 构造函数会扫 `/proc/self/maps`、线程名、`TracerPid`，命中即 `_exit(0)`（表现为 Frida 注入后进程 0.3 秒静默消失，`dumpsys activity exit-info` 只有 `EXIT_SELF/0`）。【第三方公开分析，qcxs/chaoxing anti-injection.md】
 - 页面桥：H5 ↔ App 走 `jsBridge.postNotification(name, json)` → `androidjsbridge.postNotification(name, json)`；考试/签到相关的稳定协议名包括 `CLIENT_SNAPSHOT`、`CLIENT_WEB_LIFECYCLE`、`CLIENT_FACE_COLLECTION`、`CLIENT_EXAM_LIVE_CONTROL`、`CLIENT_MONITOR_TOP_VIEW`、`CLIENT_LIMIT_KEYBOARD`、`CLIENT_SCREEN_MONITOR_STATUS`、`CLIENT_FORM_SIGN`、`CLIENT_USER_LOCATION`、`LOCATION_INFO`、`CLIENT_DEVICE_FLAG`。【第三方公开分析】
 

@@ -1,0 +1,41 @@
+学习通实机验证：tombstone_15 摘要
+来源：手机 /data/tombstones/tombstone_15
+对应：run4，PID 8274，com.chaoxing.mobile
+采集方式：adb shell su -c cat /data/tombstones/tombstone_15（仅保留头部、故障信息、寄存器和调用栈）
+
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+Build fingerprint: 'Redmi/zorn/zorn:17/CP2A.260605.016/OS4.0.3.0.XOKCNXM:user/release-keys'
+Kernel Release: '6.1.157-android14-11-g2de7246565ac-mi'
+Revision: '0'
+ABI: 'arm64'
+Timestamp: 2026-12-17 23:03:33.144957380+0800
+Process uptime: 3s
+Executable: /system/bin/app_process64
+Cmdline: com.chaoxing.mobile
+pid: 8274, ppid: 24081, tid: 8274, name: chaoxing.mobile  >>> com.chaoxing.mobile <<<
+uid: 10330
+tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+esr: 0000000082000006 (Instruction Abort Exception 0x20)
+signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x000000000000097c (read)
+Cause: null pointer dereference
+    x0  0000000000000000  x1  00000000b6a2897f  x2  0000000000000fff  x3  0000007fc6ee6868
+    x4  00000000000010b0  x5  00000000000010b0  x6  160600021b131400  x7  0014131b02000616
+    x8  00000000b6a2897f  x9  000000000000097c  x10 00000000b6a2897f  x11 000000000000101e
+    x12 000000000000097c  x13 0000000000000000  x14 160600021b131400  x15 00000000ffffffa5
+    x16 0000000000000001  x17 0000007f11ce3534  x18 0000007f21170000  x19 00000000b6a2897f
+    x20 b400007ce09d8640  x21 0000007f208d8040  x22 0000007bb4b303ca  x23 0000000000000072
+    x24 0000007fc6ee7042  x25 0000007fc6ee7041  x26 0000007fc6ee6fb2  x27 0000000000000000
+    x28 0000007bb4b20000  x29 0000007fc6ee68b0
+    lr  0000000000000000  sp  0000000000000000  pc  000000000000097c  pst 0000000000001400
+    esr 0000000082000006  vg  0000000000000000
+
+2 total frames
+backtrace:
+      #00 pc 000000000000097c  <unknown>
+      #01 pc 0000000000000000  <unknown>
+
+Note: To display stack pointer information, use the pbtombstone tool:
+        pbtombstone --display-sp tombstone_XX.pb
+
+[摘要结束：原 tombstone 共 9293 行，约 756 KiB；后续为寄存器附近的大型内存转储，此处未附。]

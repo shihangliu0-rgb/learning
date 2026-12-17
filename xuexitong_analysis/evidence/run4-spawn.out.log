@@ -1,0 +1,2 @@
+{"control": "config applied: observe", "status": "{\"config\":{\"mode\":\"observe\"},\"packageName\":\"<application-unavailable>\",\"labPackage\":\"org.example.locationlab\"}"}
+{"spawned_pid": 8274, "package": "com.chaoxing.mobile"}

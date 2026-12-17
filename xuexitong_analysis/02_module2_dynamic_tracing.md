@@ -469,3 +469,9 @@ const SE = Java.use("android.hardware.SensorEvent");
 - [ ] `ProtocolTable_Impl` 的协议名 → 处理类 全表（`agent_bridge.ts` 会 dump）
 - [ ] 抓包中 `_csign/_cxcid/_cxtime/_signk/_signt` 是否出现（判断签名链启用）
 - [ ] 是否启用 pinning、是否有 native 校验导致 Java 层 hook 无效
+
+## 9. 用户提供的真机验证结果（2026-12-17；非本沙箱复现）
+
+用户提供的 Redmi/Android 17 + 学习通 7.0.7 验证记录已整理到 [`06_device_validation_record.md`](06_device_validation_record.md)，原始附件摘要在 [`evidence/`](evidence/)。据该记录：Frida agent 在自建 `org.example.locationlab` 上成功安装并命中 5 个只读 hook；对学习通本身则 attach/spawn 未能到达 `agent-ready` / `hook-installed`，出现超时或进程退出。因此当前**没有学习通真实 Manager 调用栈、返回值、JSBridge handler 或网络字段的动态证据**。报告称目标 APK 与 LFS 指针大小/hash 一致，但 APK 二进制和部分测试 App 原始产物未随附件提供，且本沙箱没有 Android 设备，故将这些结果标为用户提供记录而非独立复现。
+
+该测试记录还指出 Frida 进程枚举名可能与 Android package 不同。attach 前用 `adb shell pidof` / `ps -A` 确认进程与 PID；Python 驱动现在处理 session detached 以避免目标退出后脚本无限等待。

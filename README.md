@@ -6,14 +6,17 @@
 
 > **范围与安全**：材料面向技术原理学习。请只在自有设备、测试 APK 和授权沙箱中进行动态实验；不要在真实签到、考试、考勤或生产服务中提交伪造数据、重放 token 或规避服务端校验。Frida 观察脚本默认只读；Location 替换模式被限制在测试包 `org.example.locationlab`。
 
-## 重要：APK 尚未取得，报告不是该 APK 的第一手分析
+## 证据边界与用户提供的实机验证记录
 
-仓库中的 `学习通.apk` 当前是 **134 字节 Git LFS 指针**，不是 APK 二进制。指针记录的对象大小为 `270,767,660` 字节；本工作区没有取得该 LFS 对象。因此：
+仓库中的 `学习通.apk` 当前仍是 **134 字节 Git LFS 指针**，不是 APK 二进制。指针声明对象大小为 `270,767,660` 字节、SHA-256 为 `8b8200bd4b93f53d2c8a6af698652bb19bc691df7f549e6332a4cea77db58c2f`。真实 APK 未进入当前共享 checkout。
 
-- 文档中的学习通版本特征和桥协议信息来自第三方公开资料，并在正文以证据标签标明；不能视为对仓库这份 APK 的实证结果。
-- AIDL/Framework 方法签名是 AOSP 参考，事务号需要结合目标手机的 Android 版本/厂商 ROM 复核。
-- `manifest_scan.py` 在当前指针文件上会明确报错；请先在可访问 LFS 的环境或通过文件附件提供真正的 APK，再运行扫描。
-- 本次验证了 Frida TypeScript agent 可用 Frida 17 编译、Python 工具语法可解析；**没有在 Android 手机或学习通进程上运行任何 hook**。
+用户提供了在另一台 Windows 主机和 Redmi 测试手机上完成的验证记录及日志，记录称扫描使用的真实 APK 与该 LFS hash/size 一致。材料见 [`xuexitong_analysis/06_device_validation_record.md`](xuexitong_analysis/06_device_validation_record.md) 与 [`xuexitong_analysis/evidence/`](xuexitong_analysis/evidence/)。据该记录：
+
+- 静态扫描为学习通 **7.0.7 / 10998**、85 权限、138 个 arm64-v8a SO、`classes.dex`；加固后预设业务字符串基本不可见。
+- Frida 17 agent 据报告在自建 `org.example.locationlab` 上安装并命中 5 个只读 hook；对学习通本身 attach/spawn 未能安装 hook，spawn/attach 后出现进程退出或 native crash。因此**没有学习通真实 API 命中、上传字段或后端接受结果**。
+- 该报告及其附件是用户提供的实机记录，当前沙箱没有手机和真实 APK，未独立复现。报告中未随附件提供的原始文件已在记录中注明缺失。
+
+此外，当前 checkout 内 `学习通.apk` 仍是 LFS 指针，因此本工作区运行 `manifest_scan.py 学习通.apk` 会按预期报错。扫描器已修复 androguard 4.1.4 的 `get_dex_names()` iterator/JSON 序列化问题；修复在本工作区通过 Python 语法检查，但未用 APK 在本沙箱重跑扫描。AIDL/Framework 方法签名仍是 AOSP 参考，事务号需要结合设备 Android 版本/厂商 ROM 复核；公开第三方 7.0.6 报告也不能与用户验证的 7.0.7 混为一谈。
 
 ## 文件用途
 
@@ -25,6 +28,8 @@
 | [`xuexitong_analysis/03_module3_interface_spec.md`](xuexitong_analysis/03_module3_interface_spec.md) | Android Manager → AIDL → 服务名及参数/返回值参考表；含需确认项 | 部分；事务号须在目标设备核对 |
 | [`xuexitong_analysis/04_module4_python_control.md`](xuexitong_analysis/04_module4_python_control.md) | Python 驱动 Frida（推荐）和自定义 Binder 测试服务（原理） | Option A 需要手机；Option B 需 Android 测试工程 |
 | [`xuexitong_analysis/05_module5_risk_checklist.md`](xuexitong_analysis/05_module5_risk_checklist.md) | 本地显示、上传、后端/签名校验的判定方法 | 动态结论需要测试环境；静态清单不需要 |
+| [`xuexitong_analysis/06_device_validation_record.md`](xuexitong_analysis/06_device_validation_record.md) | 用户提供的静态扫描与手机验证记录；明确学习通 Frida 注入未跑通 | 阅读记录即可；不代表本沙箱独立复现 |
+| [`xuexitong_analysis/evidence/`](xuexitong_analysis/evidence/) | 脱敏扫描 JSON、Frida 日志、退出信息和 tombstone 摘要 | 否 |
 | [`xuexitong_analysis/scripts/manifest_scan.py`](xuexitong_analysis/scripts/manifest_scan.py) | 用 androguard 输出 APK 基本信息、权限、组件、SO 和可见 DEX 字符串 | 需要可读取的 APK；纯静态 |
 | [`xuexitong_analysis/scripts/frida/agent_sysprobe.ts`](xuexitong_analysis/scripts/frida/agent_sysprobe.ts) | Frida 17 Java agent：观察 Location、Telephony、Power、Android ID 读取和网络状态 | 是 |
 | [`xuexitong_analysis/scripts/frida/agent_bridge.ts`](xuexitong_analysis/scripts/frida/agent_bridge.ts) | JSBridge 观察模板；桥处理类必须先从本 APK 的 REA 结果确认并填写 | 是；且需先静态分析 |
@@ -53,7 +58,7 @@ python xuexitong_analysis/scripts/manifest_scan.py /path/to/学习通.apk --stri
   --json xuexitong_analysis/evidence/manifest-scan.json
 ```
 
-扫描输出中出现字符串只表示静态存在，不证明代码路径执行或字段已上传。`evidence/` 默认不附带本次报告文件；除非是脱敏报告，不要存放账号、OAID、精确位置或 token。
+扫描输出中出现字符串只表示静态存在，不证明代码路径执行或字段已上传。仓库已附用户提供的脱敏 JSON 与日志作参考；后续追加证据前请移除账号、OAID、精确位置和 token。
 
 REA 操作见 Module 1。REA Android 反编译依赖用户提供的 JDK/JADX 等环境；先确认 `rea --help` 和当前版本文档中的参数。
 
@@ -67,7 +72,7 @@ npm install
 cd ../../..
 ```
 
-生成文件在 `xuexitong_analysis/scripts/frida/dist/`，该目录属于构建产物并被 `.gitignore` 排除。Frida 17 hand-loaded Java agent 使用 `import Java from "frida-java-bridge"`，所以不能跳过 `frida-compile`。
+生成文件在 `xuexitong_analysis/scripts/frida/dist/`，该目录属于构建产物并被 `.gitignore` 排除。Frida 17 hand-loaded Java agent 使用 `import Java from "frida-java-bridge"`，所以不能跳过 `frida-compile`。Windows 上请在 Git Bash 或 WSL 中运行 `build_agents.sh`，不要直接在 PowerShell 里执行 Bash 脚本。Python 驱动会在 Frida session detached 时退出等待循环；目标进程名若有歧义，优先传数字 PID。
 
 ### 3. 手机端只读观察
 
@@ -77,9 +82,11 @@ cd ../../..
 adb devices
 frida-ps -U
 
-# 观察已启动的主进程；事件以 JSON 行输出
+# 先确认设备上的 PID；Frida 枚举名可能与包名不同
+PID="$(adb shell pidof -s com.chaoxing.mobile | tr -d '\r')"
+# 如果设备有多个进程，请先用 adb shell ps -A 确认要观察的 PID
 python xuexitong_analysis/scripts/frida_run_agent.py \
-  --process com.chaoxing.mobile \
+  --process "$PID" \
   --agent xuexitong_analysis/scripts/frida/dist/agent_sysprobe.js \
   | tee /tmp/xuexitong-events.jsonl
 ```

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<USER_HOME>\Desktop\linux����\ѧϰͨ\learning-arena-b067befe-learning\xuexitong_analysis\scripts\frida_run_agent.py", line 103, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<USER_HOME>\Desktop\linux����\ѧϰͨ\learning-arena-b067befe-learning\xuexitong_analysis\scripts\frida_run_agent.py", line 59, in main
+    session = device.attach(process_target)
+  File "<USER_HOME>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\frida\__init__.py", line 662, in attach
+    return _wrap(_invoke(self._impl.attach, (pid, _make_options(_frida.SessionOptions, kwargs, {'linker_notifier_offsets': 'add_linker_notifier_offset'}), )))
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\frida\__init__.py", line 240, in _invoke
+    raise error
+frida.TimedOutError: unexpectedly timed out while waiting for stop from process with PID 21859

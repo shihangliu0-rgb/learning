@@ -85,7 +85,9 @@ def scan(apk_path: Path, scan_strings: bool) -> dict[str, Any]:
     apk = APK(str(apk_path))
     files = apk.get_files()
     permissions = sorted(set(apk.get_permissions()))
-    dex_names = apk.get_dex_names()
+    # androguard 4.1.4 returns a filter iterator here; materialise it so the
+    # summary prints real filenames and --json can serialize the report.
+    dex_names = list(apk.get_dex_names())
     so_files = sorted(name for name in files if name.startswith("lib/") and name.endswith(".so"))
     certs = []
     for der in apk.get_certificates_der_v2() or []:
