@@ -1,0 +1,11 @@
+# virtualenv & python artifacts
+.venv/
+__pycache__/
+*.pyc
+
+# third-party clone (re-clone: git clone --depth 1 https://github.com/morluto/rea.git tools/rea)
+tools/rea/
+
+# large binaries / fixtures (sample APK lives on branch arena/8af007f3-learning)
+samples/*.apk
+_reference/

@@ -1,0 +1,3861 @@
+{
+  "manifest": {
+    "package": "com.xiaomi.macro",
+    "version_name": "2.2.17.S",
+    "version_code": "31220537",
+    "min_sdk": "26",
+    "target_sdk": "33",
+    "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.ACCESS_WIFI_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.GET_ACCOUNTS_PRIVILEGED",
+      "android.permission.INTERACT_ACROSS_USERS",
+      "android.permission.INTERNET",
+      "android.permission.READ_PHONE_STATE",
+      "android.permission.SYSTEM_ALERT_WINDOW",
+      "android.permission.SYSTEM_OVERLAY_WINDOW",
+      "android.permission.USE_FULL_SCREEN_INTENT",
+      "android.permission.WRITE_SECURE_SETTINGS",
+      "com.xiaomi.macro.permission"
+    ],
+    "activities": [],
+    "services": [
+      "com.xiaomi.macro.MainService"
+    ],
+    "receivers": [],
+    "providers": [
+      "com.xiaomi.macro.greendao.MacroProvider",
+      "com.xiaomi.macro.persistence.MacroStatusProvider"
+    ],
+    "exported": [],
+    "libraries": []
+  },
+  "xref_classification_counts": {
+    "public_sdk": 66849,
+    "app_code": 10808,
+    "hidden": 335,
+    "third_party": 111
+  },
+  "system_manager_hits": {
+    "accessibility": [
+      {
+        "caller": "androidx.appcompat.widget.TooltipCompatHandler->onHover",
+        "target": "android.view.accessibility.AccessibilityManager->isTouchExplorationEnabled"
+      },
+      {
+        "caller": "androidx.appcompat.widget.TooltipCompatHandler->onHover",
+        "target": "android.view.accessibility.AccessibilityManager->isEnabled"
+      },
+      {
+        "caller": "androidx.core.view.ViewCompat->notifyViewAccessibilityStateChangedIfNeeded",
+        "target": "android.view.accessibility.AccessibilityManager->sendAccessibilityEvent"
+      },
+      {
+        "caller": "androidx.core.view.ViewCompat->notifyViewAccessibilityStateChangedIfNeeded",
+        "target": "android.view.accessibility.AccessibilityManager->isEnabled"
+      },
+      {
+        "caller": "androidx.core.view.accessibility.AccessibilityManagerCompat->addAccessibilityStateChangeListener",
+        "target": "android.view.accessibility.AccessibilityManager->addAccessibilityStateChangeListener"
+      },
+      {
+        "caller": "androidx.core.view.accessibility.AccessibilityManagerCompat->addTouchExplorationStateChangeListener",
+        "target": "android.view.accessibility.AccessibilityManager->addTouchExplorationStateChangeListener"
+      },
+      {
+        "caller": "androidx.core.view.accessibility.AccessibilityManagerCompat->getEnabledAccessibilityServiceList",
+        "target": "android.view.accessibility.AccessibilityManager->getEnabledAccessibilityServiceList"
+      },
+      {
+        "caller": "androidx.core.view.accessibility.AccessibilityManagerCompat->getInstalledAccessibilityServiceList",
+        "target": "android.view.accessibility.AccessibilityManager->getInstalledAccessibilityServiceList"
+      },
+      {
+        "caller": "androidx.core.view.accessibility.AccessibilityManagerCompat->isTouchExplorationEnabled",
+        "target": "android.view.accessibility.AccessibilityManager->isTouchExplorationEnabled"
+      },
+      {
+        "caller": "androidx.core.view.accessibility.AccessibilityManagerCompat->removeAccessibilityStateChangeListener",
+        "target": "android.view.accessibility.AccessibilityManager->removeAccessibilityStateChangeListener"
+      },
+      {
+        "caller": "androidx.core.view.accessibility.AccessibilityManagerCompat->removeTouchExplorationStateChangeListener",
+        "target": "android.view.accessibility.AccessibilityManager->removeTouchExplorationStateChangeListener"
+      },
+      {
+        "caller": "com.google.android.material.snackbar.BaseTransientBottomBar$SnackbarBaseLayout-><init>",
+        "target": "android.view.accessibility.AccessibilityManager->isTouchExplorationEnabled"
+      },
+      {
+        "caller": "com.google.android.material.snackbar.BaseTransientBottomBar->shouldAnimate",
+        "target": "android.view.accessibility.AccessibilityManager->getEnabledAccessibilityServiceList"
+      },
+      {
+        "caller": "androidx.customview.widget.ExploreByTouchHelper->requestAccessibilityFocus",
+        "target": "android.view.accessibility.AccessibilityManager->isTouchExplorationEnabled"
+      },
+      {
+        "caller": "androidx.customview.widget.ExploreByTouchHelper->requestAccessibilityFocus",
+        "target": "android.view.accessibility.AccessibilityManager->isEnabled"
+      },
+      {
+        "caller": "androidx.customview.widget.ExploreByTouchHelper->dispatchHoverEvent",
+        "target": "android.view.accessibility.AccessibilityManager->isTouchExplorationEnabled"
+      },
+      {
+        "caller": "androidx.customview.widget.ExploreByTouchHelper->dispatchHoverEvent",
+        "target": "android.view.accessibility.AccessibilityManager->isEnabled"
+      },
+      {
+        "caller": "androidx.customview.widget.ExploreByTouchHelper->invalidateVirtualView",
+        "target": "android.view.accessibility.AccessibilityManager->isEnabled"
+      },
+      {
+        "caller": "androidx.customview.widget.ExploreByTouchHelper->sendEventForVirtualView",
+        "target": "android.view.accessibility.AccessibilityManager->isEnabled"
+      },
+      {
+        "caller": "com.google.android.material.snackbar.Snackbar->getDuration",
+        "target": "android.view.accessibility.AccessibilityManager->isTouchExplorationEnabled"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.RecyclerView->isAccessibilityEnabled",
+        "target": "android.view.accessibility.AccessibilityManager->isEnabled"
+      }
+    ],
+    "activity": [
+      {
+        "caller": "androidx.core.app.ActivityManagerCompat->isLowRamDevice",
+        "target": "android.app.ActivityManager->isLowRamDevice"
+      },
+      {
+        "caller": "androidx.core.content.pm.ShortcutManagerCompat->getIconDimensionInternal",
+        "target": "android.app.ActivityManager->isLowRamDevice"
+      },
+      {
+        "caller": "xcrash.util.Util->checkProcessAnrState",
+        "target": "android.app.ActivityManager->getProcessesInErrorState"
+      },
+      {
+        "caller": "androidx.core.graphics.drawable.IconCompat->addToShortcutIntent",
+        "target": "android.app.ActivityManager->getLauncherLargeIconSize"
+      }
+    ],
+    "audio": [
+      {
+        "caller": "androidx.appcompat.app.AppCompatDelegateImpl->onKeyUpPanel",
+        "target": "android.media.AudioManager->playSoundEffect"
+      }
+    ],
+    "clock": [
+      {
+        "caller": "androidx.appcompat.graphics.drawable.DrawableContainer->animate",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.appcompat.graphics.drawable.DrawableContainer->selectDrawable",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.appcompat.widget.ForwardingListener->onLongPress",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.appcompat.widget.ForwardingListener->onTouch",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.core.app.NotificationCompat$Style->applyStandardTemplate",
+        "target": "android.os.SystemClock->elapsedRealtime"
+      },
+      {
+        "caller": "androidx.core.location.LocationCompat->getElapsedRealtimeMillis",
+        "target": "android.os.SystemClock->elapsedRealtime"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat->getCurrentLocation",
+        "target": "android.os.SystemClock->elapsedRealtime"
+      },
+      {
+        "caller": "androidx.core.widget.AutoScrollHelper->cancelTargetTouch",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.drawerlayout.widget.DrawerLayout->cancelChildViewTouch",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.viewpager.widget.ViewPager->beginFakeDrag",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.viewpager.widget.ViewPager->fakeDragBy",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.macro.add.presenter.AddMacroPresenter->handleMotionEvent",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.macro.add.view.AddMacro->handleRecord",
+        "target": "android.os.SystemClock->elapsedRealtime"
+      },
+      {
+        "caller": "com.xiaomi.macro.using.UsingMacroThread->buildEvent",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.macro.using.UsingMacroThread->run",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.s->onActivityPaused",
+        "target": "android.os.SystemClock->elapsedRealtime"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.s->onActivityResumed",
+        "target": "android.os.SystemClock->elapsedRealtime"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.oaid.a->d",
+        "target": "android.os.SystemClock->elapsedRealtime"
+      },
+      {
+        "caller": "xcrash.NativeHandler->isMainThreadBlocked",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.appcompat.view.menu.CascadingMenuPopup$3->onItemHoverEnter",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.loader.content.AsyncTaskLoader->dispatchOnCancelled",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.loader.content.AsyncTaskLoader->dispatchOnLoadComplete",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.loader.content.AsyncTaskLoader->dump",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.loader.content.AsyncTaskLoader->executePendingTask",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "org.greenrobot.eventbus.HandlerPoster->handleMessage",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.coordinatorlayout.widget.CoordinatorLayout->performIntercept",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.coordinatorlayout.widget.CoordinatorLayout->resetTouchBehaviors",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.coordinatorlayout.widget.CoordinatorLayout->onTouchEvent",
+        "target": "android.os.SystemClock->uptimeMillis"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.RecyclerView->suppressLayout",
+        "target": "android.os.SystemClock->uptimeMillis"
+      }
+    ],
+    "connectivity": [
+      {
+        "caller": "androidx.core.net.ConnectivityManagerCompat->getNetworkInfoFromBroadcast",
+        "target": "android.net.ConnectivityManager->getNetworkInfo"
+      },
+      {
+        "caller": "androidx.core.net.ConnectivityManagerCompat->getRestrictBackgroundStatus",
+        "target": "android.net.ConnectivityManager->getRestrictBackgroundStatus"
+      },
+      {
+        "caller": "androidx.core.net.ConnectivityManagerCompat->isActiveNetworkMetered",
+        "target": "android.net.ConnectivityManager->isActiveNetworkMetered"
+      },
+      {
+        "caller": "androidx.core.net.ConnectivityManagerCompat->isActiveNetworkMetered",
+        "target": "android.net.ConnectivityManager->getActiveNetworkInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.g.c->a",
+        "target": "android.net.ConnectivityManager->getActiveNetworkInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.g.c->b",
+        "target": "android.net.ConnectivityManager->getActiveNetworkInfo"
+      }
+    ],
+    "date": [
+      {
+        "caller": "androidx.appcompat.app.TwilightManager->isNight",
+        "target": "java.util.Calendar->getInstance"
+      },
+      {
+        "caller": "androidx.appcompat.app.TwilightManager->isNight",
+        "target": "java.util.Calendar->get"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.a.c->run",
+        "target": "java.util.Calendar->set"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.a.c->run",
+        "target": "java.util.Calendar->getTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.a.c->run",
+        "target": "java.util.Calendar->getInstance"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.a.c->run",
+        "target": "java.util.Calendar->get"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.a.c->run",
+        "target": "java.util.Calendar->setTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.k-><init>",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.k->a",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.k->a",
+        "target": "java.util.Date->getTime"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.c.g->run",
+        "target": "java.util.Calendar->set"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.c.g->run",
+        "target": "java.util.Calendar->getTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.c.g->run",
+        "target": "java.util.Calendar->getInstance"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.c.g->run",
+        "target": "java.util.Calendar->get"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.c.g->run",
+        "target": "java.util.Calendar->setTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.c.i->c",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.d.b->a",
+        "target": "java.util.Calendar->add"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.d.b->a",
+        "target": "java.util.Calendar->getTime"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->a",
+        "target": "java.util.Calendar->getTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->a",
+        "target": "java.util.Calendar->setTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->a",
+        "target": "java.util.Calendar->set"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->a",
+        "target": "java.util.Calendar->getInstance"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->b",
+        "target": "java.util.Calendar->getInstance"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->b",
+        "target": "java.util.Calendar->set"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->b",
+        "target": "java.util.Calendar->getTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->b",
+        "target": "java.util.Calendar->setTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->c",
+        "target": "java.util.Calendar->setTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->c",
+        "target": "java.util.Calendar->getInstance"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->c",
+        "target": "java.util.Calendar->getTime"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->d",
+        "target": "java.util.Calendar->get"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->d",
+        "target": "java.util.Calendar->getInstance"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->d",
+        "target": "java.util.Calendar->setTimeInMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.b->a",
+        "target": "java.util.Date->getTime"
+      },
+      {
+        "caller": "org.greenrobot.greendao.query.AbstractQuery->setParameter",
+        "target": "java.util.Date->getTime"
+      },
+      {
+        "caller": "xcrash.AnrHandler-><init>",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "xcrash.AnrHandler->getTrace",
+        "target": "java.util.Date->getTime"
+      },
+      {
+        "caller": "xcrash.AnrHandler->handleAnr",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "xcrash.AnrHandler->handleAnr",
+        "target": "java.util.Date->getTime"
+      },
+      {
+        "caller": "xcrash.FileManager->cleanTheDirtyFile",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "xcrash.FileManager->cleanTheDirtyFile",
+        "target": "java.util.Date->getTime"
+      },
+      {
+        "caller": "xcrash.FileManager->doMaintainPlaceholder",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "xcrash.FileManager->doMaintainPlaceholder",
+        "target": "java.util.Date->getTime"
+      },
+      {
+        "caller": "xcrash.FileManager->recycleLogFile",
+        "target": "java.util.Date->getTime"
+      },
+      {
+        "caller": "xcrash.FileManager->recycleLogFile",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "xcrash.JavaCrashHandler-><init>",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "xcrash.JavaCrashHandler->getLibInfo",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "xcrash.JavaCrashHandler->handleException",
+        "target": "java.util.Date->getTime"
+      },
+      {
+        "caller": "xcrash.JavaCrashHandler->handleException",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "xcrash.TombstoneParser->parseFromLogPath",
+        "target": "java.util.Date-><init>"
+      },
+      {
+        "caller": "org.greenrobot.greendao.query.WhereCondition$PropertyCondition->checkValueForType",
+        "target": "java.util.Date->getTime"
+      }
+    ],
+    "location": [
+      {
+        "caller": "androidx.appcompat.app.TwilightManager->getLastKnownLocationForProvider",
+        "target": "android.location.LocationManager->getLastKnownLocation"
+      },
+      {
+        "caller": "androidx.appcompat.app.TwilightManager->getLastKnownLocationForProvider",
+        "target": "android.location.LocationManager->isProviderEnabled"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat$3->call",
+        "target": "android.location.LocationManager->addGpsStatusListener"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat$Api28Impl->getGnssHardwareModelName",
+        "target": "android.location.LocationManager->getGnssHardwareModelName"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat$Api28Impl->getGnssYearOfHardware",
+        "target": "android.location.LocationManager->getGnssYearOfHardware"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat$Api28Impl->isLocationEnabled",
+        "target": "android.location.LocationManager->isLocationEnabled"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat$Api30Impl->getCurrentLocation",
+        "target": "android.location.LocationManager->getCurrentLocation"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat$CancellableLocationListener->cleanup",
+        "target": "android.location.LocationManager->removeUpdates"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat$GpsStatusTransport->onGpsStatusChanged",
+        "target": "android.location.LocationManager->getGpsStatus"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat->getCurrentLocation",
+        "target": "android.location.LocationManager->requestLocationUpdates"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat->getCurrentLocation",
+        "target": "android.location.LocationManager->getLastKnownLocation"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat->isLocationEnabled",
+        "target": "android.location.LocationManager->isProviderEnabled"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat->registerGnssStatusCallback",
+        "target": "android.location.LocationManager->registerGnssStatusCallback"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat->unregisterGnssStatusCallback",
+        "target": "android.location.LocationManager->unregisterGnssStatusCallback"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat->unregisterGnssStatusCallback",
+        "target": "android.location.LocationManager->removeGpsStatusListener"
+      }
+    ],
+    "notification": [
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->areNotificationsEnabled",
+        "target": "android.app.NotificationManager->areNotificationsEnabled"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->cancel",
+        "target": "android.app.NotificationManager->cancel"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->cancelAll",
+        "target": "android.app.NotificationManager->cancelAll"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->createNotificationChannel",
+        "target": "android.app.NotificationManager->createNotificationChannel"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->createNotificationChannelGroup",
+        "target": "android.app.NotificationManager->createNotificationChannelGroup"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->createNotificationChannelGroups",
+        "target": "android.app.NotificationManager->createNotificationChannelGroups"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->createNotificationChannelGroupsCompat",
+        "target": "android.app.NotificationManager->createNotificationChannelGroups"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->createNotificationChannels",
+        "target": "android.app.NotificationManager->createNotificationChannels"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->createNotificationChannelsCompat",
+        "target": "android.app.NotificationManager->createNotificationChannels"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->deleteNotificationChannel",
+        "target": "android.app.NotificationManager->deleteNotificationChannel"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->deleteNotificationChannelGroup",
+        "target": "android.app.NotificationManager->deleteNotificationChannelGroup"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->deleteUnlistedNotificationChannels",
+        "target": "android.app.NotificationManager->getNotificationChannels"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->deleteUnlistedNotificationChannels",
+        "target": "android.app.NotificationManager->deleteNotificationChannel"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->getImportance",
+        "target": "android.app.NotificationManager->getImportance"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->getNotificationChannel",
+        "target": "android.app.NotificationManager->getNotificationChannel"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->getNotificationChannelGroup",
+        "target": "android.app.NotificationManager->getNotificationChannelGroup"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->getNotificationChannelGroups",
+        "target": "android.app.NotificationManager->getNotificationChannelGroups"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->getNotificationChannels",
+        "target": "android.app.NotificationManager->getNotificationChannels"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->notify",
+        "target": "android.app.NotificationManager->notify"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat->notify",
+        "target": "android.app.NotificationManager->cancel"
+      },
+      {
+        "caller": "com.xiaomi.macro.MainService->setServiceToForeground",
+        "target": "android.app.NotificationManager->createNotificationChannel"
+      },
+      {
+        "caller": "com.xiaomi.macro.MainService->onStartCommand",
+        "target": "android.app.NotificationManager->createNotificationChannel"
+      },
+      {
+        "caller": "com.xiaomi.macro.MainService->onStartCommand",
+        "target": "android.app.NotificationManager->notify"
+      }
+    ],
+    "package": [
+      {
+        "caller": "androidx.appcompat.widget.ActivityChooserModel->loadActivitiesIfNeeded",
+        "target": "android.content.pm.PackageManager->queryIntentActivities"
+      },
+      {
+        "caller": "androidx.core.app.ActivityCompat$1->run",
+        "target": "android.content.pm.PackageManager->checkPermission"
+      },
+      {
+        "caller": "androidx.core.app.NavUtils->getParentActivityName",
+        "target": "android.content.pm.PackageManager->getActivityInfo"
+      },
+      {
+        "caller": "androidx.core.app.NotificationCompatSideChannelService->checkPermission",
+        "target": "android.content.pm.PackageManager->getPackagesForUid"
+      },
+      {
+        "caller": "androidx.core.app.NotificationManagerCompat$SideChannelManager->updateListenerMap",
+        "target": "android.content.pm.PackageManager->queryIntentServices"
+      },
+      {
+        "caller": "androidx.core.app.ShareCompat$IntentReader->getCallingActivityIcon",
+        "target": "android.content.pm.PackageManager->getActivityIcon"
+      },
+      {
+        "caller": "androidx.core.app.ShareCompat$IntentReader->getCallingApplicationIcon",
+        "target": "android.content.pm.PackageManager->getApplicationIcon"
+      },
+      {
+        "caller": "androidx.core.app.ShareCompat$IntentReader->getCallingApplicationLabel",
+        "target": "android.content.pm.PackageManager->getApplicationLabel"
+      },
+      {
+        "caller": "androidx.core.app.ShareCompat$IntentReader->getCallingApplicationLabel",
+        "target": "android.content.pm.PackageManager->getApplicationInfo"
+      },
+      {
+        "caller": "androidx.core.content.FileProvider->parsePathStrategy",
+        "target": "android.content.pm.PackageManager->resolveContentProvider"
+      },
+      {
+        "caller": "androidx.core.content.PermissionChecker->checkPermission",
+        "target": "android.content.pm.PackageManager->getPackagesForUid"
+      },
+      {
+        "caller": "androidx.core.content.pm.PackageInfoCompat$Api28Impl->hasSigningCertificate",
+        "target": "android.content.pm.PackageManager->hasSigningCertificate"
+      },
+      {
+        "caller": "androidx.core.content.pm.PackageInfoCompat->getSignatures",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "androidx.core.content.pm.ShortcutInfoCompat->addToIntent",
+        "target": "android.content.pm.PackageManager->getActivityIcon"
+      },
+      {
+        "caller": "androidx.core.content.pm.ShortcutManagerCompat->getShortcutInfoListeners",
+        "target": "android.content.pm.PackageManager->queryIntentActivities"
+      },
+      {
+        "caller": "androidx.core.content.pm.ShortcutManagerCompat->isRequestPinShortcutSupported",
+        "target": "android.content.pm.PackageManager->queryBroadcastReceivers"
+      },
+      {
+        "caller": "androidx.core.hardware.fingerprint.FingerprintManagerCompat->getFingerprintManagerOrNull",
+        "target": "android.content.pm.PackageManager->hasSystemFeature"
+      },
+      {
+        "caller": "androidx.core.provider.FontProvider->getProvider",
+        "target": "android.content.pm.PackageManager->resolveContentProvider"
+      },
+      {
+        "caller": "androidx.core.provider.FontProvider->getProvider",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "androidx.core.view.DisplayCompat->isSonyBravia4kTv",
+        "target": "android.content.pm.PackageManager->hasSystemFeature"
+      },
+      {
+        "caller": "androidx.core.widget.TextViewCompat$OreoCallback->getSupportedActivities",
+        "target": "android.content.pm.PackageManager->queryIntentActivities"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.a->f",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.m->j",
+        "target": "android.content.pm.PackageManager->getComponentEnabledSetting"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.m->k",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.m->l",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.f.a->a",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.f.a->c",
+        "target": "android.content.pm.PackageManager->getApplicationInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.DeviceUtil$GAIDClient->c",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.b->a",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.oaid.helpers.i->a",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.oaid.helpers.i->b",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.oaid.helpers.j->a",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.oaid.helpers.j->b",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.oaid.helpers.m->a",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "xcrash.util.Util->getAppVersion",
+        "target": "android.content.pm.PackageManager->getPackageInfo"
+      },
+      {
+        "caller": "androidx.appcompat.app.AppCompatDelegateImpl->isActivityManifestHandlingUiMode",
+        "target": "android.content.pm.PackageManager->getActivityInfo"
+      },
+      {
+        "caller": "androidx.appcompat.view.menu.MenuBuilder->addIntentOptions",
+        "target": "android.content.pm.PackageManager->queryIntentActivityOptions"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SearchView->hasVoiceSearch",
+        "target": "android.content.pm.PackageManager->resolveActivity"
+      },
+      {
+        "caller": "androidx.core.graphics.drawable.IconCompat->getResources",
+        "target": "android.content.pm.PackageManager->getApplicationInfo"
+      },
+      {
+        "caller": "androidx.core.graphics.drawable.IconCompat->getResources",
+        "target": "android.content.pm.PackageManager->getResourcesForApplication"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SuggestionsAdapter->getActivityIcon",
+        "target": "android.content.pm.PackageManager->getDrawable"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SuggestionsAdapter->getActivityIcon",
+        "target": "android.content.pm.PackageManager->getActivityInfo"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SuggestionsAdapter->getDefaultIcon1",
+        "target": "android.content.pm.PackageManager->getDefaultActivityIcon"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SuggestionsAdapter->getDrawableFromResourceUri",
+        "target": "android.content.pm.PackageManager->getResourcesForApplication"
+      }
+    ],
+    "power": [
+      {
+        "caller": "androidx.legacy.content.WakefulBroadcastReceiver->startWakefulService",
+        "target": "android.os.PowerManager->newWakeLock"
+      },
+      {
+        "caller": "androidx.appcompat.app.AppCompatDelegateImpl$AutoBatteryNightModeManager->getApplyableNightMode",
+        "target": "android.os.PowerManager->isPowerSaveMode"
+      },
+      {
+        "caller": "androidx.core.app.JobIntentService$CompatWorkEnqueuer-><init>",
+        "target": "android.os.PowerManager->newWakeLock"
+      }
+    ],
+    "settings": [
+      {
+        "caller": "com.xiaomi.macro.MainService->onStartCommand",
+        "target": "android.provider.Settings->canDrawOverlays"
+      }
+    ],
+    "system": [
+      {
+        "caller": "androidx.appcompat.app.TwilightManager->isStateValid",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.appcompat.app.TwilightManager->updateState",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.appcompat.graphics.drawable.DrawableContainer$DrawableContainerState->growArray",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.appcompat.widget.ActivityChooserModel->chooseActivity",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.appcompat.widget.ActivityChooserModel->setDefaultActivity",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.collection.ArraySet->add",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.ArraySet->addAll",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.ArraySet->ensureCapacity",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.ArraySet->removeAt",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.ArraySet->toArray",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.CircularArray->doubleCapacity",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.CircularIntArray->doubleCapacity",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.LongSparseArray->append",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.LongSparseArray->put",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.SimpleArrayMap->ensureCapacity",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.SimpleArrayMap->put",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.SimpleArrayMap->putAll",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.SimpleArrayMap->removeAt",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.SparseArrayCompat->append",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.collection.SparseArrayCompat->put",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.constraintlayout.widget.ConstraintLayout->onMeasure",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.core.app.NotificationCompat$Builder-><init>",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.core.app.NotificationCompat$Style->applyStandardTemplate",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.core.app.ShareCompat$IntentBuilder->combineArrayExtra",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.core.content.FileProvider->copyOf",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.core.content.res.ColorStateListInflaterCompat->inflate",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.core.content.res.GrowingArrayUtils->append",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.core.content.res.GrowingArrayUtils->insert",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.core.database.DatabaseUtilsCompat->appendSelectionArgs",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.core.graphics.PathParser->copyOfRange",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.core.location.LocationCompat->getElapsedRealtimeMillis",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.core.location.LocationManagerCompat->registerGnssStatusCallback",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "androidx.core.util.AtomicFile->readFully",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.core.util.DebugUtils->buildShortClassTag",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.core.widget.ContentLoadingProgressBar->hideOnUiThread",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.core.widget.ContentLoadingProgressBar->lambda$new$1$ContentLoadingProgressBar",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.core.widget.NestedScrollView$SavedState->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.customview.widget.ViewDragHelper->ensureMotionHistorySizeForId",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.fragment.app.FragmentTabHost$SavedState->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.AdapterHelper$UpdateOp->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.SortedList->addToData",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.SortedList->copyArray",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.SortedList->merge",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.SortedList->removeItemAtIndex",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.SortedList->replaceAllInternal",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.StaggeredGridLayoutManager$LazySpanLookup->ensureSize",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.StaggeredGridLayoutManager$LazySpanLookup->offsetForAddition",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.StaggeredGridLayoutManager$LazySpanLookup->offsetForRemoval",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.transition.ChangeTransform$PathAnimatorMatrix->setValues",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.transition.Transition->parseMatchOrder",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.versionedparcelable.VersionedParcel->getReadMethod",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.versionedparcelable.VersionedParcel->getWriteMethod",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.airbnb.lottie.L->beginSection",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "com.airbnb.lottie.L->endSection",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "com.bytedance.android.bytehook.ByteHook->init",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.bytedance.android.bytehook.ByteHook->init",
+        "target": "java.lang.System->loadLibrary"
+      },
+      {
+        "caller": "com.bytedance.shadowhook.ShadowHook->init",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.bytedance.shadowhook.ShadowHook->loadLibrary",
+        "target": "java.lang.System->loadLibrary"
+      },
+      {
+        "caller": "com.google.android.material.animation.MotionSpec->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "com.google.android.material.animation.MotionTiming->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "com.xiaomi.macro.MainService->onCreate",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.macro.MainService->onDestroy",
+        "target": "java.lang.System->exit"
+      },
+      {
+        "caller": "com.xiaomi.macro.add.presenter.AddMacroPresenter->handleMotionEvent",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.macro.add.presenter.AddMacroPresenter->setEndTime",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.macro.using.view.UsingMacro->lambda$initListener$0$UsingMacro",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.macro.utils.PreferenceStore->isNeedUpload",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.macro.utils.PreferenceStore->setUploadTime",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.CrashAnalysis->c",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.OneTrackDebugger->setSdkConfig",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.a.a->b",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.a.c->run",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.a->a",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.b->a",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.s->onActivityPaused",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.s->onActivityResumed",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.t->run",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.y->run",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.b.a->a",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.b.a->d",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.b.a->g",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.b.a->h",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.b.e->a",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.b.e->e",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.c.c->b",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.c.g->run",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.d.f->c",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.f.b->a",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.g.b->a",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->a",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.ac->b",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.v->b",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "kotlin.internal.PlatformImplementationsKt->getJavaVersion",
+        "target": "java.lang.System->getProperty"
+      },
+      {
+        "caller": "kotlin.jvm.internal.PrimitiveSpreadBuilder->toArray",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "kotlin.system.ProcessKt->exitProcess",
+        "target": "java.lang.System->exit"
+      },
+      {
+        "caller": "kotlin.system.TimingKt->measureNanoTime",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "kotlin.system.TimingKt->measureTimeMillis",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "kotlin.text.SystemProperties-><clinit>",
+        "target": "java.lang.System->getProperty"
+      },
+      {
+        "caller": "org.greenrobot.greendao.async.AsyncOperationExecutor->executeOperation",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "org.greenrobot.greendao.query.AbstractQueryData->forCurrentThread",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "xcrash.AbiPathProvider->isSoExist",
+        "target": "java.lang.System->mapLibraryName"
+      },
+      {
+        "caller": "xcrash.JavaCrashHandler->uncaughtException",
+        "target": "java.lang.System->exit"
+      },
+      {
+        "caller": "xcrash.NativeHandler->initialize",
+        "target": "java.lang.System->loadLibrary"
+      },
+      {
+        "caller": "xcrash.NativeHandler->initialize",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "xcrash.NativeHandler->initialize",
+        "target": "java.lang.System->mapLibraryName"
+      },
+      {
+        "caller": "androidx.appcompat.app.AppCompatDelegateImpl->getPanelState",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.appcompat.graphics.drawable.StateListDrawable$StateListState->growArray",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SearchView$SavedState->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.fragment.app.BackStackRecord->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.fragment.app.FragmentManagerImpl->dump",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.fragment.app.FragmentManagerImpl->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.fragment.app.FragmentManagerViewModel->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.loader.app.LoaderManagerImpl->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.GapWorker$LayoutPrefetchRegistryImpl->addPosition",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.ItemTouchHelper->scrollIfNecessary",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.viewpager.widget.ViewPager$SavedState->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "com.airbnb.lottie.utils.LottieValueAnimator->doFrame",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "com.airbnb.lottie.utils.LottieValueAnimator->playAnimation",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "com.airbnb.lottie.utils.LottieValueAnimator->resumeAnimation",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "com.airbnb.lottie.utils.LottieValueAnimator->setComposition",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "com.airbnb.lottie.utils.LottieValueAnimator->setFrame",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "com.google.android.material.stateful.ExtendableSavedState->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "com.google.android.material.textfield.TextInputLayout$SavedState->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.a.b.b-><init>",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.e.a-><init>",
+        "target": "java.lang.System->currentTimeMillis"
+      },
+      {
+        "caller": "androidx.loader.app.LoaderManagerImpl$LoaderInfo->toString",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "kotlin.collections.ArraysKt___ArraysJvmKt->copyInto",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "kotlin.collections.ArraysKt___ArraysJvmKt->plus",
+        "target": "java.lang.System->arraycopy"
+      },
+      {
+        "caller": "kotlin.time.MonotonicTimeSource->read",
+        "target": "java.lang.System->nanoTime"
+      },
+      {
+        "caller": "androidx.fragment.app.FragmentActivity->dump",
+        "target": "java.lang.System->identityHashCode"
+      },
+      {
+        "caller": "androidx.recyclerview.widget.RecyclerView->getNanoTime",
+        "target": "java.lang.System->nanoTime"
+      }
+    ],
+    "telephony": [
+      {
+        "caller": "androidx.core.telephony.SubscriptionManagerCompat$Api29Impl->getSlotIndex",
+        "target": "android.telephony.SubscriptionManager->getSlotIndex"
+      },
+      {
+        "caller": "androidx.core.telephony.TelephonyManagerCompat$Api23Impl->getDeviceId",
+        "target": "android.telephony.TelephonyManager->getDeviceId"
+      },
+      {
+        "caller": "androidx.core.telephony.TelephonyManagerCompat$Api26Impl->getImei",
+        "target": "android.telephony.TelephonyManager->getImei"
+      },
+      {
+        "caller": "androidx.core.telephony.TelephonyManagerCompat$Api30Impl->getSubscriptionId",
+        "target": "android.telephony.TelephonyManager->getSubscriptionId"
+      },
+      {
+        "caller": "androidx.core.telephony.TelephonyManagerCompat->getImei",
+        "target": "android.telephony.TelephonyManager->getDeviceId"
+      },
+      {
+        "caller": "com.xiaomi.macro.MainService->registerPhoneStateListener",
+        "target": "android.telephony.TelephonyManager->listen"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.DeviceUtil->h",
+        "target": "android.telephony.TelephonyManager->getSubscriberId"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.DeviceUtil->m",
+        "target": "android.telephony.TelephonyManager->getDeviceId"
+      }
+    ],
+    "uri": [
+      {
+        "caller": "androidx.core.app.RemoteInput->addDataResultToIntent",
+        "target": "android.net.Uri->toString"
+      },
+      {
+        "caller": "androidx.core.app.RemoteInput->getDataResultsFromIntent",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "androidx.core.content.FileProvider->getUriForFile",
+        "target": "android.net.Uri->buildUpon"
+      },
+      {
+        "caller": "androidx.core.content.FileProvider->query",
+        "target": "android.net.Uri->getQueryParameter"
+      },
+      {
+        "caller": "androidx.core.net.MailTo->isMailTo",
+        "target": "android.net.Uri->getScheme"
+      },
+      {
+        "caller": "androidx.core.net.MailTo->parse",
+        "target": "android.net.Uri->toString"
+      },
+      {
+        "caller": "androidx.core.net.MailTo->parse",
+        "target": "android.net.Uri->decode"
+      },
+      {
+        "caller": "androidx.core.net.MailTo->toString",
+        "target": "android.net.Uri->encode"
+      },
+      {
+        "caller": "androidx.core.net.UriCompat->toSafeString",
+        "target": "android.net.Uri->getPort"
+      },
+      {
+        "caller": "androidx.core.net.UriCompat->toSafeString",
+        "target": "android.net.Uri->getHost"
+      },
+      {
+        "caller": "androidx.core.net.UriCompat->toSafeString",
+        "target": "android.net.Uri->getSchemeSpecificPart"
+      },
+      {
+        "caller": "androidx.core.net.UriCompat->toSafeString",
+        "target": "android.net.Uri->getScheme"
+      },
+      {
+        "caller": "androidx.core.net.UriKt->toFile",
+        "target": "android.net.Uri->getScheme"
+      },
+      {
+        "caller": "androidx.core.net.UriKt->toFile",
+        "target": "android.net.Uri->getPath"
+      },
+      {
+        "caller": "androidx.core.net.UriKt->toUri",
+        "target": "android.net.Uri->fromFile"
+      },
+      {
+        "caller": "androidx.core.net.UriKt->toUri",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "androidx.core.view.ContentInfoCompat->toString",
+        "target": "android.net.Uri->toString"
+      },
+      {
+        "caller": "com.xiaomi.macro.JunkLogStateManager-><clinit>",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "com.xiaomi.macro.MainService->initGameDock",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "com.xiaomi.macro.main.view.MainMacro->startPlay",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.b->a",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.api.b->a",
+        "target": "android.net.Uri->buildUpon"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.o->b",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.o->c",
+        "target": "android.net.Uri->buildUpon"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.o->c",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.oaid.helpers.f->a",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.oaid.helpers.h->a",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "com.xiaomi.onetrack.util.oaid.helpers.l->a",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SearchView->createIntentFromSuggestion",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SearchView->createIntentFromSuggestion",
+        "target": "android.net.Uri->encode"
+      },
+      {
+        "caller": "androidx.core.app.ActivityCompat->getReferrer",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "androidx.core.content.FileProvider$SimplePathStrategy->getFileForUri",
+        "target": "android.net.Uri->decode"
+      },
+      {
+        "caller": "androidx.core.content.FileProvider$SimplePathStrategy->getFileForUri",
+        "target": "android.net.Uri->getEncodedPath"
+      },
+      {
+        "caller": "androidx.core.content.FileProvider$SimplePathStrategy->getUriForFile",
+        "target": "android.net.Uri->encode"
+      },
+      {
+        "caller": "androidx.documentfile.provider.RawDocumentFile->getUri",
+        "target": "android.net.Uri->fromFile"
+      },
+      {
+        "caller": "androidx.core.graphics.drawable.IconCompat->createWithAdaptiveBitmapContentUri",
+        "target": "android.net.Uri->toString"
+      },
+      {
+        "caller": "androidx.core.graphics.drawable.IconCompat->createWithContentUri",
+        "target": "android.net.Uri->toString"
+      },
+      {
+        "caller": "androidx.core.graphics.drawable.IconCompat->getUri",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "androidx.core.graphics.drawable.IconCompat->getUriInputStream",
+        "target": "android.net.Uri->getScheme"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SuggestionsAdapter->getDrawable",
+        "target": "android.net.Uri->getScheme"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SuggestionsAdapter->getDrawableFromResourceValue",
+        "target": "android.net.Uri->parse"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SuggestionsAdapter->getDrawableFromResourceUri",
+        "target": "android.net.Uri->getPathSegments"
+      },
+      {
+        "caller": "androidx.appcompat.widget.SuggestionsAdapter->getDrawableFromResourceUri",
+        "target": "android.net.Uri->getAuthority"
+      },
+      {
+        "caller": "androidx.cursoradapter.widget.SimpleCursorAdapter->setViewImage",
+        "target": "android.net.Uri->parse"
+      }
+    ],
+    "window": [
+      {
+        "caller": "androidx.appcompat.widget.TooltipPopup->hide",
+        "target": "android.view.WindowManager->removeView"
+      },
+      {
+        "caller": "androidx.appcompat.widget.TooltipPopup->show",
+        "target": "android.view.WindowManager->addView"
+      },
+      {
+        "caller": "androidx.core.hardware.display.DisplayManagerCompat->getDisplay",
+        "target": "android.view.WindowManager->getDefaultDisplay"
+      },
+      {
+        "caller": "androidx.core.hardware.display.DisplayManagerCompat->getDisplays",
+        "target": "android.view.WindowManager->getDefaultDisplay"
+      },
+      {
+        "caller": "androidx.core.view.ViewCompat->getDisplay",
+        "target": "android.view.WindowManager->getDefaultDisplay"
+      },
+      {
+        "caller": "com.xiaomi.macro.MacroInputManager-><init>",
+        "target": "android.view.WindowManager->getDefaultDisplay"
+      },
+      {
+        "caller": "com.xiaomi.macro.MacroWindowManager->addView",
+        "target": "android.view.WindowManager->addView"
+      },
+      {
+        "caller": "com.xiaomi.macro.MacroWindowManager->addView",
+        "target": "android.view.WindowManager->updateViewLayout"
+      },
+      {
+        "caller": "com.xiaomi.macro.MacroWindowManager->removeAllAddedView",
+        "target": "android.view.WindowManager->removeView"
+      },
+      {
+        "caller": "com.xiaomi.macro.MacroWindowManager->removeView",
+        "target": "android.view.WindowManager->removeView"
+      },
+      {
+        "caller": "com.xiaomi.macro.utils.CommonSDKKt->getScreenHeight",
+        "target": "android.view.WindowManager->getDefaultDisplay"
+      },
+      {
+        "caller": "com.xiaomi.macro.utils.CommonSDKKt->getScreenWidth",
+        "target": "android.view.WindowManager->getDefaultDisplay"
+      },
+      {
+        "caller": "androidx.appcompat.app.AppCompatDelegateImpl->openPanel",
+        "target": "android.view.WindowManager->addView"
+      },
+      {
+        "caller": "androidx.appcompat.app.AppCompatDelegateImpl->closePanel",
+        "target": "android.view.WindowManager->removeView"
+      },
+      {
+        "caller": "androidx.appcompat.view.menu.MenuPopupHelper->createPopup",
+        "target": "android.view.WindowManager->getDefaultDisplay"
+      }
+    ]
+  },
+  "interesting_api_calls": [
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.AlertController$AlertParams$2->bindView",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.AppCompatViewInflater->checkOnClickListener",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.TwilightManager->getLastKnownLocation",
+      "target": "android.location.Location->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.TwilightManager->getLastKnownLocation",
+      "target": "androidx.appcompat.app.TwilightManager->getLastKnownLocationForProvider"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.TwilightManager->getLastKnownLocationForProvider",
+      "target": "android.location.LocationManager->getLastKnownLocation"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.TwilightManager->isStateValid",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.TwilightManager->updateState",
+      "target": "android.location.Location->getLatitude"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.TwilightManager->updateState",
+      "target": "android.location.Location->getLongitude"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.TwilightManager->updateState",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.TwilightManager->isNight",
+      "target": "androidx.appcompat.app.TwilightManager->getLastKnownLocation"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.view.SupportMenuInflater$MenuState->readItem",
+      "target": "androidx.appcompat.widget.TintTypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ActivityChooserModel->loadActivitiesIfNeeded",
+      "target": "android.content.pm.PackageManager->queryIntentActivities"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ActivityChooserModel->chooseActivity",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ActivityChooserModel->setDefaultActivity",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ActivityChooserView$ActivityChooserViewAdapter->getView",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.AppCompatTextHelper->updateTypefaceAndStyle",
+      "target": "androidx.appcompat.widget.TintTypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.AppCompatTextHelper->loadFromAttributes",
+      "target": "androidx.appcompat.widget.TintTypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.AppCompatTextHelper->onSetTextAppearance",
+      "target": "androidx.appcompat.widget.TintTypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ResourcesWrapper->getString",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ResourcesWrapper->getStringArray",
+      "target": "android.content.res.Resources->getStringArray"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.TintTypedArray->getString",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.constraintlayout.widget.ConstraintHelper->init",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.constraintlayout.widget.ConstraintLayout$LayoutParams-><init>",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.constraintlayout.widget.ConstraintLayout->onMeasure",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.constraintlayout.widget.ConstraintSet->populateConstraint",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.coordinatorlayout.widget.CoordinatorLayout$LayoutParams-><init>",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NavUtils->getParentActivityName",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$Builder-><init>",
+      "target": "androidx.core.app.NotificationCompat->getTimeoutAfter"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$Builder-><init>",
+      "target": "android.os.Bundle->getStringArray"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$Builder-><init>",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$MessagingStyle$Message->getMessageFromBundle",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$MessagingStyle$Message->toAndroidMessage",
+      "target": "androidx.core.app.NotificationCompat$MessagingStyle$Message->getTimestamp"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$Style->constructCompatStyleForBundle",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$Style->applyStandardTemplate",
+      "target": "android.os.SystemClock->elapsedRealtime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$Style->applyStandardTemplate",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$Style->applyStandardTemplate",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat->getGroup",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat->getPeople",
+      "target": "android.os.Bundle->getStringArray"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat->getSortKey",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat->getTimeoutAfter",
+      "target": "android.app.Notification->getTimeoutAfter"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompatJellybean->fromBundle",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompatJellybean->fromBundle",
+      "target": "android.os.Bundle->getStringArrayList"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationManagerCompat->getEnabledListenerPackages",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationManagerCompat->getEnabledListenerPackages",
+      "target": "android.provider.Settings$Secure->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.Person->fromBundle",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.Person->fromPersistableBundle",
+      "target": "android.os.PersistableBundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.RemoteInput->getDataResultsFromIntent",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.ShareCompat$Api16Impl->migrateExtraStreamToClipData",
+      "target": "android.content.Intent->getStringExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.ShareCompat$IntentBuilder->combineArrayExtra",
+      "target": "android.content.Intent->getStringArrayExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.ShareCompat$IntentReader->getEmailBcc",
+      "target": "android.content.Intent->getStringArrayExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.ShareCompat$IntentReader->getEmailCc",
+      "target": "android.content.Intent->getStringArrayExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.ShareCompat$IntentReader->getEmailTo",
+      "target": "android.content.Intent->getStringArrayExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.ShareCompat$IntentReader->getHtmlText",
+      "target": "android.content.Intent->getStringExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.ShareCompat$IntentReader->getSubject",
+      "target": "android.content.Intent->getStringExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.ShareCompat->getCallingPackage",
+      "target": "android.content.Intent->getStringExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.SharedElementCallback->onCreateSnapshotView",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.pm.PackageInfoCompat->getSignatures",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.pm.ShortcutInfoCompat->getLocusIdFromExtra",
+      "target": "android.os.PersistableBundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.pm.ShortcutManagerCompat->getShortcutInfoListeners",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.pm.ShortcutManagerCompat->getShortcutInfoListeners",
+      "target": "android.content.pm.PackageManager->queryIntentActivities"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.res.FontResourcesParserCompat->readCerts",
+      "target": "android.content.res.Resources->getStringArray"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.res.FontResourcesParserCompat->readFamily",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.res.FontResourcesParserCompat->readFont",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.res.TypedArrayKt->getStringOrThrow",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.res.TypedArrayUtils->getNamedString",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.content.res.TypedArrayUtils->getString",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.database.CursorKt->getStringOrNull",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.graphics.TypefaceCompat->createFromResourcesFamilyXml",
+      "target": "androidx.core.content.res.FontResourcesParserCompat$ProviderResourceEntry->getTimeout"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.graphics.TypefaceCompatBaseImpl->createFromFontInfo",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.graphics.TypefaceCompatUtil->mmap",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationCompat$Api17Impl->getElapsedRealtimeNanos",
+      "target": "android.location.Location->getElapsedRealtimeNanos"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationCompat->getElapsedRealtimeMillis",
+      "target": "androidx.core.location.LocationCompat$Api17Impl->getElapsedRealtimeNanos"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationCompat->getElapsedRealtimeMillis",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationCompat->getElapsedRealtimeMillis",
+      "target": "android.os.SystemClock->elapsedRealtime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationCompat->getElapsedRealtimeMillis",
+      "target": "android.location.Location->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationCompat->getElapsedRealtimeNanos",
+      "target": "androidx.core.location.LocationCompat$Api17Impl->getElapsedRealtimeNanos"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationCompat->getElapsedRealtimeNanos",
+      "target": "androidx.core.location.LocationCompat->getElapsedRealtimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationKt->component1",
+      "target": "android.location.Location->getLatitude"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationKt->component2",
+      "target": "android.location.Location->getLongitude"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationManagerCompat$Api30Impl->getCurrentLocation",
+      "target": "android.location.LocationManager->getCurrentLocation"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationManagerCompat$GpsStatusTransport->onGpsStatusChanged",
+      "target": "android.location.GpsStatus->getTimeToFirstFix"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationManagerCompat->getCurrentLocation",
+      "target": "android.location.LocationManager->requestLocationUpdates"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationManagerCompat->getCurrentLocation",
+      "target": "android.location.LocationManager->getLastKnownLocation"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationManagerCompat->getCurrentLocation",
+      "target": "android.os.SystemClock->elapsedRealtime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationManagerCompat->getCurrentLocation",
+      "target": "androidx.core.location.LocationManagerCompat$Api30Impl->getCurrentLocation"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationManagerCompat->getCurrentLocation",
+      "target": "androidx.core.location.LocationCompat->getElapsedRealtimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationManagerCompat->isLocationEnabled",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.location.LocationManagerCompat->isLocationEnabled",
+      "target": "android.provider.Settings$Secure->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.provider.FontProvider->getProvider",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.provider.FontProvider->query",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.telephony.TelephonyManagerCompat$Api23Impl->getDeviceId",
+      "target": "android.telephony.TelephonyManager->getDeviceId"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.telephony.TelephonyManagerCompat$Api26Impl->getImei",
+      "target": "android.telephony.TelephonyManager->getImei"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.telephony.TelephonyManagerCompat->getImei",
+      "target": "android.telephony.TelephonyManager->getDeviceId"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.telephony.TelephonyManagerCompat->getImei",
+      "target": "androidx.core.telephony.TelephonyManagerCompat$Api23Impl->getDeviceId"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.telephony.TelephonyManagerCompat->getImei",
+      "target": "androidx.core.telephony.TelephonyManagerCompat$Api26Impl->getImei"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.view.inputmethod.EditorInfoCompat->getContentMimeTypes",
+      "target": "android.os.Bundle->getStringArray"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.widget.ContentLoadingProgressBar->hideOnUiThread",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.widget.ContentLoadingProgressBar->lambda$new$1$ContentLoadingProgressBar",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.widget.TextViewCompat$OreoCallback->getSupportedActivities",
+      "target": "android.content.pm.PackageManager->queryIntentActivities"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.DocumentsContractApi19->exists",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.DocumentsContractApi19->queryForLong",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.DocumentsContractApi19->queryForString",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.DocumentsContractApi19->queryForString",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.localbroadcastmanager.content.LocalBroadcastManager->sendBroadcast",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.print.PrintHelper->loadBitmap",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.vectordrawable.graphics.drawable.AnimatorInflaterCompat->getPVH",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.versionedparcelable.VersionedParcel->getReadMethod",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.versionedparcelable.VersionedParcel->getWriteMethod",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.bytedance.android.bytehook.ByteHook->init",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.bytedance.shadowhook.ShadowHook->init",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.google.android.material.internal.CollapsingTextHelper->readFontFamilyTypeface",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.google.android.material.resources.TextAppearance-><init>",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.google.android.material.textfield.TextInputLayout->updateCounter",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.JunkLogStateManager->putInt",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.JunkLogStateManager->putfloat",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.MainService->autoSaveMacro",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.MainService->initView",
+      "target": "android.content.Intent->getStringExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.MainService->setServiceToForeground",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.MainService->onCreate",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.MainService->onStartCommand",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.add.presenter.AddMacroPresenter->handleMotionEvent",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.add.presenter.AddMacroPresenter->setEndTime",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.add.view.AddMacro->dealDefaultName",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.add.view.AddMacro->handleRecord",
+      "target": "android.os.SystemClock->elapsedRealtime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.greendao.MigrationHelper$TableInfo->getTableInfo",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.main.view.MainMacro->changePlayParameterValue",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.main.view.MainMacro->setmGuideContent",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.main.view.MainMacro->handleDelete",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.main.view.MainMacro->onClick",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.persistence.MacroStatusProvider->insert",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.using.view.UsingMacro->lambda$initListener$0$UsingMacro",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.CommonSDKKt->getString",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.MacroStatusManager->ensureStatusInitialized",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.MacroStatusManager->ensureStatusInitialized",
+      "target": "android.provider.Settings$Secure->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.MacroStatusManager->loadOrderArray",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.MacroStatusManager->loadOrderArray",
+      "target": "android.provider.Settings$Secure->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.MacroStatusManager->loadStatusJson",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.MacroStatusManager->loadStatusJson",
+      "target": "android.provider.Settings$Secure->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.MacroStatusManager->saveOrderArray",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.MacroStatusManager->saveStatusJson",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.PreferenceStore->isNeedUpload",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.utils.PreferenceStore->setUploadTime",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.CrashAnalysis->c",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.OneTrackDebugger->setSdkConfig",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.a.a->b",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.a.a->b",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.a.c->run",
+      "target": "java.util.Calendar->getTimeInMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.a.c->run",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.a->f",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.a->a",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.b->a",
+      "target": "android.content.Intent->getStringExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.b->a",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.b->a",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.b->a",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.k->a",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.m->k",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.m->l",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.s->onActivityPaused",
+      "target": "android.os.SystemClock->elapsedRealtime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.s->onActivityResumed",
+      "target": "android.os.SystemClock->elapsedRealtime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.t->run",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.api.y->run",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.b.a->a",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.b.a->d",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.b.a->g",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.b.a->h",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.b.e->a",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.b.e->e",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.b.k->a",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.c.c->b",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.c.c->a",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.c.g->run",
+      "target": "java.util.Calendar->getTimeInMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.c.g->run",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.d.b->a",
+      "target": "java.util.Calendar->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.d.f->c",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.f.a->a",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.f.b->a",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.g.b->a",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.DeviceUtil$GAIDClient->c",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.DeviceUtil->h",
+      "target": "android.telephony.TelephonyManager->getSubscriberId"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.DeviceUtil->k",
+      "target": "android.provider.Settings$System->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.DeviceUtil->k",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.DeviceUtil->m",
+      "target": "android.telephony.TelephonyManager->getDeviceId"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.aa->a",
+      "target": "android.content.SharedPreferences->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.ac->a",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.ac->a",
+      "target": "java.util.Calendar->getTimeInMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.ac->b",
+      "target": "java.util.Calendar->getTimeInMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.ac->b",
+      "target": "java.util.TimeZone->getTimeZone"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.ac->b",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.ac->c",
+      "target": "java.util.Calendar->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.ac->d",
+      "target": "java.util.TimeZone->getTimeZone"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.b->a",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.b->a",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.e->handleMessage",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.f->onReceive",
+      "target": "android.content.Intent->getStringExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.o->b",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.o->c",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.o->c",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.a->d",
+      "target": "android.os.SystemClock->elapsedRealtime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.f->a",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.f->a",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.h->a",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.h->a",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.i->a",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.i->b",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.j->a",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.j->b",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.l->a",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.l->a",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.oaid.helpers.m->a",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.q->a",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.q->g",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.util.v->b",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "kotlin.system.TimingKt->measureTimeMillis",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "org.greenrobot.eventbus.util.ErrorDialogFragmentFactory->getMessageFor",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "org.greenrobot.eventbus.util.ErrorDialogFragmentFactory->getTitleFor",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "org.greenrobot.eventbus.util.ErrorDialogFragments->createDialog",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "org.greenrobot.greendao.async.AsyncOperationExecutor->executeOperation",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "org.greenrobot.greendao.internal.FastCursor->getString",
+      "target": "android.database.CursorWindow->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "org.greenrobot.greendao.query.AbstractQuery->setParameter",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "xcrash.AnrHandler->getTrace",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "xcrash.AnrHandler->handleAnr",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "xcrash.FileManager->cleanTheDirtyFile",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "xcrash.FileManager->doMaintainPlaceholder",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "xcrash.FileManager->recycleLogFile",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "xcrash.JavaCrashHandler->handleException",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "xcrash.NativeHandler->initialize",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "xcrash.util.Util->getAppVersion",
+      "target": "android.content.pm.PackageManager->getPackageInfo"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.AppCompatDelegateImpl->preparePanel",
+      "target": "android.view.KeyEvent->getDeviceId"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.AppCompatDelegateImpl->createView",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.AppCompatDialog->setTitle",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.ToolbarActionBar->onKeyShortcut",
+      "target": "android.view.KeyEvent->getDeviceId"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.WindowDecorActionBar$ActionModeImpl->setSubtitle",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.WindowDecorActionBar$ActionModeImpl->setTitle",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.WindowDecorActionBar->onKeyShortcut",
+      "target": "android.view.KeyEvent->getDeviceId"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.WindowDecorActionBar->setSubtitle",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.app.WindowDecorActionBar->setTitle",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.view.StandaloneActionMode->setSubtitle",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.view.StandaloneActionMode->setTitle",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.view.menu.ActionMenuItem->setTitle",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.view.menu.MenuBuilder->add",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.view.menu.MenuBuilder->addSubMenu",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.view.menu.MenuItemImpl->getShortcutLabel",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.view.menu.MenuItemImpl->setTitle",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ActivityChooserView->setExpandActivityOverflowButtonContentDescription",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ActivityChooserView->showPopupUnchecked",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ActivityChooserView->updateAppearance",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.AppCompatSpinner-><init>",
+      "target": "androidx.appcompat.widget.TintTypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.SearchView-><init>",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.SearchView->createVoiceAppSearchIntent",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ShareActionProvider->onPrepareSubMenu",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.ToolbarWidgetWrapper->setNavigationContentDescription",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.ActivityCompat->getReferrer",
+      "target": "android.content.Intent->getStringExtra"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$CarExtender->getUnreadConversationFromBundle",
+      "target": "android.os.Bundle->getStringArray"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$CarExtender->getUnreadConversationFromBundle",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$MessagingStyle->restoreFromCompatExtras",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.app.NotificationCompat$WearableExtender-><init>",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.graphics.TypefaceCompatApi21Impl->createFromFontInfo",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.graphics.TypefaceCompatApi29Impl->createFromFontInfo",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.view.accessibility.AccessibilityViewCommand$MoveHtmlArguments->getHTMLElement",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.SingleDocumentFile->delete",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.TreeDocumentFile->createFile",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.TreeDocumentFile->delete",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.TreeDocumentFile->listFiles",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.TreeDocumentFile->listFiles",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.documentfile.provider.TreeDocumentFile->renameTo",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.fragment.app.FragmentManagerImpl->getFragment",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.fragment.app.FragmentManagerImpl->onCreateView",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.recyclerview.widget.ItemTouchHelper->scrollIfNecessary",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.vectordrawable.graphics.drawable.VectorDrawableCompat$VGroup->updateStateFromTypedArray",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.google.android.material.chip.ChipDrawable->setTextResource",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.greendao.MacroDao->readEntity",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.greendao.MacroParameterDao->readEntity",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.main.adapter.MacroVerticalAdapter->handleItemParameter",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.main.adapter.MacroVerticalAdapter->lambda$handleClickListener$5$MacroVerticalAdapter",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.main.adapter.MacroVerticalAdapter->lambda$handleClickListener$6$MacroVerticalAdapter",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.macro.main.adapter.MacroVerticalAdapter->lambda$handleClickListener$7$MacroVerticalAdapter",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.a.b.b-><init>",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.xiaomi.onetrack.e.a-><init>",
+      "target": "java.lang.System->currentTimeMillis"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.graphics.TypefaceCompatApi26Impl->createFromFontInfo",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.graphics.drawable.IconCompat->createFromBundle",
+      "target": "android.os.Bundle->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.core.graphics.drawable.IconCompat->getUriInputStream",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.fragment.app.Fragment->getString",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.loader.app.LoaderManagerImpl$LoaderInfo-><init>",
+      "target": "androidx.loader.content.Loader->registerListener"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.loader.app.LoaderManagerImpl$LoaderInfo->destroy",
+      "target": "androidx.loader.content.Loader->unregisterListener"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.loader.content.CursorLoader->loadInBackground",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat->inflate",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.vectordrawable.graphics.drawable.VectorDrawableCompat$VClipPath->updateStateFromTypedArray",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.vectordrawable.graphics.drawable.VectorDrawableCompat$VFullPath->updateStateFromTypedArray",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.vectordrawable.graphics.drawable.VectorDrawableCompat->updateStateFromTypedArray",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.airbnb.lottie.LottieAnimationView->init",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.google.android.material.chip.Chip$ChipTouchHelper->onPopulateNodeForVirtualView",
+      "target": "android.content.Context->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "com.google.android.material.chip.Chip->setChipTextResource",
+      "target": "android.content.res.Resources->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "org.greenrobot.greendao.query.WhereCondition$PropertyCondition->checkValueForType",
+      "target": "java.util.Date->getTime"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "org.greenrobot.greendao.test.AbstractDaoTestSinglePk->queryWithDummyColumnsInFront",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.SuggestionsAdapter->getColumnString",
+      "target": "androidx.appcompat.widget.SuggestionsAdapter->getStringOrNull"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.SuggestionsAdapter->getDrawable",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.SuggestionsAdapter->getIcon1",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.SuggestionsAdapter->getIcon2",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.SuggestionsAdapter->getStringOrNull",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.SuggestionsAdapter->bindView",
+      "target": "androidx.appcompat.widget.SuggestionsAdapter->getStringOrNull"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.appcompat.widget.SuggestionsAdapter->getSearchManagerSuggestions",
+      "target": "android.content.Context->getContentResolver"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.cursoradapter.widget.SimpleCursorAdapter->bindView",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.cursoradapter.widget.SimpleCursorAdapter->convertToString",
+      "target": "android.database.Cursor->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.fragment.app.FragmentActivity->onCreate",
+      "target": "android.os.Bundle->getStringArray"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.recyclerview.widget.RecyclerView-><init>",
+      "target": "android.content.res.TypedArray->getString"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "androidx.savedstate.Recreator->onStateChanged",
+      "target": "android.os.Bundle->getStringArrayList"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "kotlin.io.FilesKt__UtilsKt->endsWith",
+      "target": "kotlin.io.FilePathComponents->isRooted"
+    },
+    {
+      "cat": "public_sdk",
+      "caller": "kotlin.io.FilesKt__UtilsKt->resolve",
+      "target": "kotlin.io.FilesKt->isRooted"
+    }
+  ],
+  "string_keyword_hits": {
+    "device_id": [
+      ", IMEIEnable=",
+      ", IMSIEnable=",
+      "ASUSDeviceIDHelper",
+      "AnimatedStateListDrawableItem_android_id",
+      "BuildConfig.NoImei:false",
+      "ConstraintSet_android_id",
+      "HWDeviceIDHelper",
+      "Landroid/animation/TimeInterpolator;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/b$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/b;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/c$a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/c$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/c;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/d$a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/d$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/d;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/e$a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/e$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/e;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/f$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/f$b;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/f;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/g$a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/g$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/g;",
+      "Lcom/xiaomi/onetrack/util/oaid/a;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/ASUSDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/HWDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/LenovoDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/OnePlusDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/OppoDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/SamsungDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/ZTEDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/a;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/b$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/b;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/c;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/d;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/e;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/f;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/g$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/g$b;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/g;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/h;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/i;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/j;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/k;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/l;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/m;",
+      "MenuGroup_android_id",
+      "MenuItem_android_id",
+      "NoImei",
+      "NubiaDeviceIDHelper",
+      "OnePlusDeviceIDHelper",
+      "OppoDeviceIDHelper",
+      "SamsungDeviceIDHelper",
+      "ViewStubCompat_android_id",
+      "VivoDeviceIDHelper",
+      "ZTEDeviceIDHelper",
+      "[Lcom/xiaomi/onetrack/util/oaid/helpers/b$a;",
+      "android_id",
+      "com.samsung.android.deviceidservice",
+      "com.samsung.android.deviceidservice.DeviceIdService",
+      "com.samsung.android.deviceidservice.IDeviceIdService",
+      "com.uodis.opendevice.aidl.OpenDeviceIdentifierService",
+      "com.zui.deviceidservice",
+      "com.zui.deviceidservice.DeviceidService",
+      "com.zui.deviceidservice.IDeviceidInterface",
+      "content://com.vivo.vms.IdProvider/IdentifierId/OAID",
+      "get imsi1 above Android Q exception:",
+      "get imsi2 above Android Q exception:",
+      "getDeviceId",
+      "getImei",
+      "getImeiList",
+      "getImeiListAboveLollipop failed ex: ",
+      "getImeiListBelowLollipop failed ex: ",
+      "getImeiListFromMiui failed ex: ",
+      "getImeiListMd5 failed!",
+      "getImsiFromLToP: ",
+      "getImsiList failed with on permission",
+      "getImsiList failed: ",
+      "getOAID",
+      "getOaid",
+      "getOaid() throw exception : Don't use it on the main thread",
+      "getTimeInMillis",
+      "hasMemoryOaid",
+      "imei",
+      "imeis",
+      "imsis",
+      "isIMEIEnable",
+      "isIMSIEnable",
+      "isNotAllowedGetOaid",
+      "isRestrictIMEI ",
+      "keepAliveTimeInMillis",
+      "mDragScrollStartTimeInMs",
+      "oaid",
+      "oaid invoke exception!",
+      "refreshGetOaidTime",
+      "ro.miui.restrict_imei",
+      "sGetDeviceIdMethod",
+      "sGetImeiForSlot init failed ex: ",
+      "setCloseOaidDependMsaSDK",
+      "setCloseOaidDependMsaSDK：",
+      "setImeiEnable",
+      "setImsiEnable",
+      "setTimeInMillis",
+      "undefined oaid method of manufacturer %s"
+    ],
+    "location": [
+      "Avoid creating temporary directories in the default temp location with this function due to too wide permissions on the newly created directory. Use kotlin.io.path.createTempDirectory instead.",
+      "Avoid creating temporary files in the default temp location with this function due to too wide permissions on the newly created file. Use kotlin.io.path.createTempFile instead or resort to java.io.Fil",
+      "CATEGORY_LOCATION_SHARING",
+      "CONSTELLATION_GPS",
+      "CancellableLocationListener",
+      "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.",
+      "Could not move to cursor location ",
+      "Failed to get last known location",
+      "GET_CURRENT_LOCATION_TIMEOUT_MS",
+      "GPS_PRN_COUNT",
+      "GPS_PRN_OFFSET",
+      "GpsStatusTransport",
+      "GpsStatusWrapper.java",
+      "Landroid/location/GnssStatus$Callback;",
+      "Landroid/location/GnssStatus;",
+      "Landroid/location/GpsSatellite;",
+      "Landroid/location/GpsStatus$Listener;",
+      "Landroid/location/GpsStatus;",
+      "Landroid/location/Location;",
+      "Landroid/location/LocationListener;",
+      "Landroid/location/LocationManager;",
+      "Landroidx/core/location/GnssStatusCompat$Callback;",
+      "Landroidx/core/location/GnssStatusCompat$ConstellationType;",
+      "Landroidx/core/location/GnssStatusCompat;",
+      "Landroidx/core/location/GnssStatusWrapper;",
+      "Landroidx/core/location/GpsStatusWrapper;",
+      "Landroidx/core/location/LocationCompat$Api17Impl;",
+      "Landroidx/core/location/LocationCompat$Api18Impl;",
+      "Landroidx/core/location/LocationCompat;",
+      "Landroidx/core/location/LocationKt;",
+      "Landroidx/core/location/LocationManagerCompat$1;",
+      "Landroidx/core/location/LocationManagerCompat$2;",
+      "Landroidx/core/location/LocationManagerCompat$3;",
+      "Landroidx/core/location/LocationManagerCompat$Api28Impl;",
+      "Landroidx/core/location/LocationManagerCompat$Api30Impl$1;",
+      "Landroidx/core/location/LocationManagerCompat$Api30Impl;",
+      "Landroidx/core/location/LocationManagerCompat$CancellableLocationListener$1;",
+      "Landroidx/core/location/LocationManagerCompat$CancellableLocationListener$2;",
+      "Landroidx/core/location/LocationManagerCompat$CancellableLocationListener;",
+      "Landroidx/core/location/LocationManagerCompat$GnssStatusTransport;",
+      "Landroidx/core/location/LocationManagerCompat$GpsStatusTransport$1;",
+      "Landroidx/core/location/LocationManagerCompat$GpsStatusTransport$2;",
+      "Landroidx/core/location/LocationManagerCompat$GpsStatusTransport$3;",
+      "Landroidx/core/location/LocationManagerCompat$GpsStatusTransport$4;",
+      "Landroidx/core/location/LocationManagerCompat$GpsStatusTransport;",
+      "Landroidx/core/location/LocationManagerCompat$InlineHandlerExecutor;",
+      "Landroidx/core/location/LocationManagerCompat$PreRGnssStatusTransport$1;",
+      "Landroidx/core/location/LocationManagerCompat$PreRGnssStatusTransport$2;",
+      "Landroidx/core/location/LocationManagerCompat$PreRGnssStatusTransport$3;",
+      "Landroidx/core/location/LocationManagerCompat$PreRGnssStatusTransport$4;",
+      "Landroidx/core/location/LocationManagerCompat$PreRGnssStatusTransport;",
+      "Landroidx/core/location/LocationManagerCompat;",
+      "Location",
+      "Location.kt",
+      "LocationCompat.java",
+      "LocationManagerCompat.java",
+      "MAX_CURRENT_LOCATION_AGE_MS",
+      "MAX_LOCATION_NAME_DISTANCE",
+      "PROPNAME_SCREEN_LOCATION",
+      "addGpsStatusListener",
+      "addSpanLocationToExtras",
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android:visibility:screenLocation",
+      "containerLocation",
+      "detected invalid location",
+      "getAllocationByteCount",
+      "getCurrentLocation",
+      "getGpsStatus",
+      "getLastKnownLocation",
+      "getLastKnownLocationForProvider",
+      "getLatitude",
+      "getLocationInWindow",
+      "getLocationOffset",
+      "getLocationOnScreen",
+      "getLongitude",
+      "getNextLocationOffset",
+      "gps",
+      "gpsStatus",
+      "isLocationEnabled",
+      "isValidLocationName",
+      "location",
+      "locationManager",
+      "location_mode",
+      "location_providers_allowed",
+      "location_sharing",
+      "mExtraDataMap",
+      "mLocationManager",
+      "mTempLocation",
+      "mTmpLocation",
+      "mockLocation",
+      "offsetLocation",
+      "onGpsStatusChanged",
+      "onLocationChanged",
+      "removeGpsStatusListener",
+      "requestLocationUpdates",
+      "sLocationNameRe",
+      "scrollLocation",
+      "setLayoutLocation",
+      "setLocation",
+      "should not access network or location, cta",
+      "should not access network or location, not provisioned",
+      "showAtLocation",
+      "val$location",
+      "val$locationManager"
+    ],
+    "time": [
+      "$this$constrainOnce",
+      ", timeStamp=",
+      "CREATE TABLE events (_id INTEGER PRIMARY KEY AUTOINCREMENT,appid TEXT,package TEXT,event_name TEXT,priority INTEGER,data BLOB,timestamp INTEGER)",
+      "CREATE TABLE events_cloud (_id  INTEGER PRIMARY KEY AUTOINCREMENT,app_id TEXT,cloud_data TEXT,timestamp INTEGER,data_hash TEXT)",
+      "CREATE TABLE monitor (_id INTEGER PRIMARY KEY AUTOINCREMENT,appid TEXT,package TEXT,event_name TEXT,url TEXT,send_count INTEGER DEFAULT 0,timestamp INTEGER)",
+      "KEY_TIMESTAMP",
+      "TIMESTAMP",
+      "constrainOnce",
+      "crashTimeStamp: ",
+      "getCrashTimeStamp error: ",
+      "getLastChangedTimestamp",
+      "getLatestTimestamp",
+      "getRequestTimestamp",
+      "getTimestamp",
+      "latestTimestamp",
+      "mLastChangedTimestamp",
+      "mLatestTimestamp",
+      "mTimestamp",
+      "recordItemTimestamp",
+      "setLatestTimestamp",
+      "setRequestTimestamp",
+      "timestamp",
+      "timestamp < ? ",
+      "timestamp ASC",
+      "updateMinVersionData no timestamp can be updated!"
+    ],
+    "network": [
+      "$this$mapNotNull",
+      "$this$mapNotNullTo",
+      "IP_ADDRESS",
+      "Lcom/xiaomi/onetrack/OneTrack$NetType;",
+      "NetType",
+      "[Lcom/xiaomi/onetrack/OneTrack$NetType;",
+      "getCarrierFrequencyHz",
+      "getRequestNetType",
+      "hasCarrierFrequencyHz",
+      "isSideAnchor",
+      "keyProcessId",
+      "mapNightMode",
+      "mapNotNull",
+      "mapNotNullTo",
+      "sSideChannelManager",
+      "setRequestNetType",
+      "wrapNonNullInstance"
+    ],
+    "screen": [
+      "AppCompatTheme_tooltipForegroundColor",
+      "Base_DialogWindowTitleBackground_AppCompat",
+      "FLAG_FOREGROUND_SERVICE",
+      "FOREGROUND_MSG_THRESHOLD",
+      "ForegroundLinearLayout",
+      "ForegroundLinearLayout.java",
+      "ForegroundLinearLayout_android_foreground",
+      "ForegroundLinearLayout_android_foregroundGravity",
+      "ForegroundLinearLayout_foregroundInsidePadding",
+      "Landroid/text/style/ForegroundColorSpan;",
+      "Landroidx/core/app/ServiceCompat$StopForegroundFlags;",
+      "Lcom/google/android/material/internal/ForegroundLinearLayout;",
+      "STOP_FOREGROUND_DETACH",
+      "STOP_FOREGROUND_REMOVE",
+      "ScrimInsetsFrameLayout_insetForeground",
+      "StopForegroundFlags",
+      "abc_hint_foreground_material_dark",
+      "abc_hint_foreground_material_light",
+      "android.intent.action.SCREEN_ON",
+      "bright_foreground_disabled_material_dark",
+      "bright_foreground_disabled_material_light",
+      "bright_foreground_inverse_material_dark",
+      "bright_foreground_inverse_material_light",
+      "bright_foreground_material_dark",
+      "bright_foreground_material_light",
+      "createForegroundDrawable",
+      "dim_foreground_disabled_material_dark",
+      "dim_foreground_disabled_material_light",
+      "dim_foreground_material_dark",
+      "dim_foreground_material_light",
+      "foreground",
+      "foreground:\n",
+      "foreground:\nyes\n\n",
+      "foregroundAlpha",
+      "foregroundBoundsChanged",
+      "foregroundGravity",
+      "foregroundInsidePadding",
+      "foreground_material_dark",
+      "foreground_material_light",
+      "getForeground",
+      "getForegroundGravity",
+      "insetForeground",
+      "isAppForeground",
+      "isApplicationForeground",
+      "keyForeground",
+      "mForegroundInPadding",
+      "setForeground",
+      "setForegroundGravity",
+      "setServiceToForeground",
+      "startForeground",
+      "startForegroundService",
+      "stopForeground",
+      "tooltipForegroundColor",
+      "updateForeground"
+    ],
+    "sensor": [],
+    "package": [
+      "LIBRARY_PACKAGE_NAME",
+      "WIDGET_PACKAGE_NAME"
+    ],
+    "upload": [
+      " This event disabled tracking data , skip it.",
+      " This event should not upload by sampling , skip it.",
+      " mAnalytics: ",
+      " mIOneTrackService ",
+      " trackState = ",
+      "\"MACRO\" (\"_id\" INTEGER PRIMARY KEY AUTOINCREMENT ,\"NAME\" TEXT,\"OPERATION_TRACK\" INTEGER NOT NULL ,\"PLAY_SPEED\" REAL NOT NULL ,\"PLAY_TIMES\" INTEGER NOT NULL ,\"PLAY_DELAY\" INTEGER NOT NULL ,\"GAME_PACKAG",
+      "(?:(?:(?:[a-zA-Z0-9[ -퟿豈-﷏ﷰ-￯𐀀-🿽𠀀-𯿽𰀀-𿿽񀀀-񏿽񐀀-񟿽񠀀-񯿽񰀀-񿿽򀀀-򏿽򐀀-򟿽򠀀-򯿽򰀀-򿿽󀀀-󏿽󐀀-󟿽󡀀-󯿽&&[^ [ - ]   　]]](?:[a-zA-Z0-9[ -퟿豈-﷏ﷰ-￯𐀀-🿽𠀀-𯿽𰀀-𿿽񀀀-񏿽񐀀-񟿽񠀀-񯿽񰀀-񿿽򀀀-򏿽򐀀-򟿽򠀀-򯿽򰀀-򿿽󀀀-󏿽󐀀-󟿽󡀀-󯿽&&[^ [ - ]   　]]_\\-]{0,61}[a-zA-Z0-9[ -퟿豈-﷏ﷰ-￯𐀀",
+      "(?:(?:(?:aaa|aarp|abb|abbott|abogado|academy|accenture|accountant|accountants|aco|active|actor|ads|adult|aeg|aero|afl|agency|aig|airforce|airtel|allfinanz|alsace|amica|amsterdam|android|apartments|app",
+      "(?:(?:[a-zA-Z0-9[ -퟿豈-﷏ﷰ-￯𐀀-🿽𠀀-𯿽𰀀-𿿽񀀀-񏿽񐀀-񟿽񠀀-񯿽񰀀-񿿽򀀀-򏿽򐀀-򟿽򠀀-򯿽򰀀-򿿽󀀀-󏿽󐀀-󟿽󡀀-󯿽&&[^ [ - ]   　]]](?:[a-zA-Z0-9[ -퟿豈-﷏ﷰ-￯𐀀-🿽𠀀-𯿽𰀀-𿿽񀀀-񏿽񐀀-񟿽񠀀-񯿽񰀀-񿿽򀀀-򏿽򐀀-򟿽򠀀-򯿽򰀀-򿿽󀀀-󏿽󐀀-󟿽󡀀-󯿽&&[^ [ - ]   　]]_\\-]{0,61}[a-zA-Z0-9[ -퟿豈-﷏ﷰ-￯𐀀-🿽𠀀",
+      "(?:(?:aaa|aarp|abb|abbott|abogado|academy|accenture|accountant|accountants|aco|active|actor|ads|adult|aeg|aero|afl|agency|aig|airforce|airtel|allfinanz|alsace|amica|amsterdam|android|apartments|app|ap",
+      "(?:alley|annex|arcade|ave[.]?|avenue|alameda|bayou|beach|bend|bluffs?|bottom|boulevard|branch|bridge|brooks?|burgs?|bypass|broadway|camino|camp|canyon|cape|causeway|centers?|circles?|cliffs?|club|comm",
+      "*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***\nTombstone maker: 'OneTrack 2.1.4'\nCrash type: '",
+      "*** impossible, upload timer should not be null",
+      ",  shouldUpload=",
+      ", operationTrack=",
+      ", quick upload on: ",
+      ".sizeOf() is reporting inconsistent results!",
+      "/track/key_get",
+      "/track/v4",
+      "ACCESS_TRACKINFO",
+      "AdMonitorUploadTimer",
+      "AdMonitorUploadTimer.handleMessage, msg.what=",
+      "AdMonitorUploader",
+      "AnalyticsConstants.java",
+      "AnalyticsUtil.java",
+      "CheckedStateTracker",
+      "DRAW_TRACK",
+      "EXTRA_USAGE_TIME_REPORT",
+      "EXTRA_USAGE_TIME_REPORT_PACKAGES",
+      "EventTrack",
+      "Exception while uploading ",
+      "FLAG_REPORT_VIEW_IDS",
+      "FLAG_TRACK_CREATOR_STACKTRACE",
+      "Invalid eventname: %s. Eventname can only consist of numbers, letters, underscores ,and can not start with a number or \"onetrack_\" or \"ot_\"",
+      "Landroid/view/VelocityTracker;",
+      "Landroidx/core/view/VelocityTrackerCompat;",
+      "Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;",
+      "Landroidx/lifecycle/ReportFragment;",
+      "Lcom/airbnb/lottie/PerformanceTracker$1;",
+      "Lcom/airbnb/lottie/PerformanceTracker$FrameListener;",
+      "Lcom/airbnb/lottie/PerformanceTracker;",
+      "Lcom/google/android/material/chip/ChipGroup$CheckedStateTracker;",
+      "Lcom/miui/analytics/ITrack$Stub$Proxy;",
+      "Lcom/miui/analytics/ITrack$Stub;",
+      "Lcom/miui/analytics/ITrack;",
+      "Lcom/xiaomi/macro/analytics/AnalyticsConstants;",
+      "Lcom/xiaomi/macro/analytics/AnalyticsUtil;",
+      "Lcom/xiaomi/macro/analytics/OneTrackManager;",
+      "Lcom/xiaomi/macro/utils/TrackUtil$1;",
+      "Lcom/xiaomi/macro/utils/TrackUtil$SingletonInstance;",
+      "Lcom/xiaomi/macro/utils/TrackUtil;",
+      "Lcom/xiaomi/onetrack/AppWebViewInterface;",
+      "Lcom/xiaomi/onetrack/BuildConfig;",
+      "Lcom/xiaomi/onetrack/Configuration$1;",
+      "Lcom/xiaomi/onetrack/Configuration$Builder;",
+      "Lcom/xiaomi/onetrack/Configuration;",
+      "Lcom/xiaomi/onetrack/CrashAnalysis$1;",
+      "Lcom/xiaomi/onetrack/CrashAnalysis$FileProcessor;",
+      "Lcom/xiaomi/onetrack/CrashAnalysis;",
+      "Lcom/xiaomi/onetrack/DataConverter;",
+      "Lcom/xiaomi/onetrack/DefaultEventHook;",
+      "Lcom/xiaomi/onetrack/OTUtil;",
+      "Lcom/xiaomi/onetrack/OnMainThreadException;",
+      "Lcom/xiaomi/onetrack/OneTrack$1;",
+      "Lcom/xiaomi/onetrack/OneTrack$ICommonPropertyProvider;",
+      "Lcom/xiaomi/onetrack/OneTrack$IEventHook;",
+      "Lcom/xiaomi/onetrack/OneTrack$Mode;",
+      "Lcom/xiaomi/onetrack/OneTrack$NetType;",
+      "Lcom/xiaomi/onetrack/OneTrack$UserIdType;",
+      "Lcom/xiaomi/onetrack/OneTrack;",
+      "Lcom/xiaomi/onetrack/OneTrackDebugger;",
+      "Lcom/xiaomi/onetrack/OneTrackException;",
+      "Lcom/xiaomi/onetrack/ServiceQualityEvent$1;",
+      "Lcom/xiaomi/onetrack/ServiceQualityEvent$Builder;",
+      "Lcom/xiaomi/onetrack/ServiceQualityEvent$ResultType;",
+      "Lcom/xiaomi/onetrack/ServiceQualityEvent;",
+      "Lcom/xiaomi/onetrack/a/a$a;",
+      "Lcom/xiaomi/onetrack/a/a/a;",
+      "Lcom/xiaomi/onetrack/a/a;",
+      "Lcom/xiaomi/onetrack/a/b/a;",
+      "Lcom/xiaomi/onetrack/a/b/b;",
+      "Lcom/xiaomi/onetrack/a/b;",
+      "Lcom/xiaomi/onetrack/a/c/a;",
+      "Lcom/xiaomi/onetrack/a/c/b$a;",
+      "Lcom/xiaomi/onetrack/a/c/b;",
+      "Lcom/xiaomi/onetrack/a/c/c;",
+      "Lcom/xiaomi/onetrack/a/c;",
+      "Lcom/xiaomi/onetrack/api/ServiceConnectionManager$1;",
+      "Lcom/xiaomi/onetrack/api/a;",
+      "Lcom/xiaomi/onetrack/api/aa;",
+      "Lcom/xiaomi/onetrack/api/ab;",
+      "Lcom/xiaomi/onetrack/api/ac;",
+      "Lcom/xiaomi/onetrack/api/ad;",
+      "Lcom/xiaomi/onetrack/api/ae;",
+      "Lcom/xiaomi/onetrack/api/af;",
+      "Lcom/xiaomi/onetrack/api/ag;",
+      "Lcom/xiaomi/onetrack/api/ah;",
+      "Lcom/xiaomi/onetrack/api/ai;",
+      "Lcom/xiaomi/onetrack/api/aj;",
+      "Lcom/xiaomi/onetrack/api/ak;",
+      "Lcom/xiaomi/onetrack/api/al;",
+      "Lcom/xiaomi/onetrack/api/am;",
+      "Lcom/xiaomi/onetrack/api/an;",
+      "Lcom/xiaomi/onetrack/api/ao;",
+      "Lcom/xiaomi/onetrack/api/ap;",
+      "Lcom/xiaomi/onetrack/api/aq;",
+      "Lcom/xiaomi/onetrack/api/ar;",
+      "Lcom/xiaomi/onetrack/api/as$a;",
+      "Lcom/xiaomi/onetrack/api/as$b;",
+      "Lcom/xiaomi/onetrack/api/as;",
+      "Lcom/xiaomi/onetrack/api/at$a;",
+      "Lcom/xiaomi/onetrack/api/at;",
+      "Lcom/xiaomi/onetrack/api/au;",
+      "Lcom/xiaomi/onetrack/api/b;",
+      "Lcom/xiaomi/onetrack/api/c$a;",
+      "Lcom/xiaomi/onetrack/api/c;",
+      "Lcom/xiaomi/onetrack/api/d;",
+      "Lcom/xiaomi/onetrack/api/e;",
+      "Lcom/xiaomi/onetrack/api/f;",
+      "Lcom/xiaomi/onetrack/api/g;",
+      "Lcom/xiaomi/onetrack/api/h;",
+      "Lcom/xiaomi/onetrack/api/i$a;",
+      "Lcom/xiaomi/onetrack/api/i;",
+      "Lcom/xiaomi/onetrack/api/j;",
+      "Lcom/xiaomi/onetrack/api/k;",
+      "Lcom/xiaomi/onetrack/api/l;",
+      "Lcom/xiaomi/onetrack/api/m;",
+      "Lcom/xiaomi/onetrack/api/n;",
+      "Lcom/xiaomi/onetrack/api/o;",
+      "Lcom/xiaomi/onetrack/api/p;",
+      "Lcom/xiaomi/onetrack/api/q;",
+      "Lcom/xiaomi/onetrack/api/r;",
+      "Lcom/xiaomi/onetrack/api/s;",
+      "Lcom/xiaomi/onetrack/api/t;",
+      "Lcom/xiaomi/onetrack/api/u;",
+      "Lcom/xiaomi/onetrack/api/v;",
+      "Lcom/xiaomi/onetrack/api/w;",
+      "Lcom/xiaomi/onetrack/api/x;",
+      "Lcom/xiaomi/onetrack/api/y;",
+      "Lcom/xiaomi/onetrack/api/z;",
+      "Lcom/xiaomi/onetrack/b/a$a;",
+      "Lcom/xiaomi/onetrack/b/a$b;",
+      "Lcom/xiaomi/onetrack/b/a;",
+      "Lcom/xiaomi/onetrack/b/b;",
+      "Lcom/xiaomi/onetrack/b/c;",
+      "Lcom/xiaomi/onetrack/b/d;",
+      "Lcom/xiaomi/onetrack/b/e;",
+      "Lcom/xiaomi/onetrack/b/f;",
+      "Lcom/xiaomi/onetrack/b/g;",
+      "Lcom/xiaomi/onetrack/b/h$a;",
+      "Lcom/xiaomi/onetrack/b/h;",
+      "Lcom/xiaomi/onetrack/b/i;",
+      "Lcom/xiaomi/onetrack/b/j;",
+      "Lcom/xiaomi/onetrack/b/k;",
+      "Lcom/xiaomi/onetrack/b/l;",
+      "Lcom/xiaomi/onetrack/b/m;",
+      "Lcom/xiaomi/onetrack/b/n;",
+      "Lcom/xiaomi/onetrack/c/a;",
+      "Lcom/xiaomi/onetrack/c/b;",
+      "Lcom/xiaomi/onetrack/c/c$a;",
+      "Lcom/xiaomi/onetrack/c/c;",
+      "Lcom/xiaomi/onetrack/c/d;",
+      "Lcom/xiaomi/onetrack/c/e;",
+      "Lcom/xiaomi/onetrack/c/f;",
+      "Lcom/xiaomi/onetrack/c/g;",
+      "Lcom/xiaomi/onetrack/c/h;",
+      "Lcom/xiaomi/onetrack/c/i;",
+      "Lcom/xiaomi/onetrack/c/j;",
+      "Lcom/xiaomi/onetrack/c/k;",
+      "Lcom/xiaomi/onetrack/c/l;",
+      "Lcom/xiaomi/onetrack/c/m;",
+      "Lcom/xiaomi/onetrack/c/n;",
+      "Lcom/xiaomi/onetrack/c/o;",
+      "Lcom/xiaomi/onetrack/c/p;",
+      "Lcom/xiaomi/onetrack/c/q;",
+      "Lcom/xiaomi/onetrack/c/r;",
+      "Lcom/xiaomi/onetrack/c/s$a;",
+      "Lcom/xiaomi/onetrack/c/s;",
+      "Lcom/xiaomi/onetrack/c/t;",
+      "Lcom/xiaomi/onetrack/d/a;",
+      "Lcom/xiaomi/onetrack/d/b;",
+      "Lcom/xiaomi/onetrack/d/c;",
+      "Lcom/xiaomi/onetrack/d/d;",
+      "Lcom/xiaomi/onetrack/d/e;",
+      "Lcom/xiaomi/onetrack/d/f$a;",
+      "Lcom/xiaomi/onetrack/d/f;",
+      "Lcom/xiaomi/onetrack/d/g;",
+      "Lcom/xiaomi/onetrack/e/a;",
+      "Lcom/xiaomi/onetrack/e/b;",
+      "Lcom/xiaomi/onetrack/f/a;",
+      "Lcom/xiaomi/onetrack/f/b$a;",
+      "Lcom/xiaomi/onetrack/f/b$b;",
+      "Lcom/xiaomi/onetrack/f/b;",
+      "Lcom/xiaomi/onetrack/f/c;",
+      "Lcom/xiaomi/onetrack/f/d;",
+      "Lcom/xiaomi/onetrack/f/e;",
+      "Lcom/xiaomi/onetrack/f/f;",
+      "Lcom/xiaomi/onetrack/f/g;",
+      "Lcom/xiaomi/onetrack/f/h;",
+      "Lcom/xiaomi/onetrack/g/a;",
+      "Lcom/xiaomi/onetrack/g/b;",
+      "Lcom/xiaomi/onetrack/g/c;",
+      "Lcom/xiaomi/onetrack/util/DeviceUtil$GAIDClient$AdvertisingConnection;",
+      "Lcom/xiaomi/onetrack/util/DeviceUtil$GAIDClient$a;",
+      "Lcom/xiaomi/onetrack/util/DeviceUtil$GAIDClient;",
+      "Lcom/xiaomi/onetrack/util/DeviceUtil;",
+      "Lcom/xiaomi/onetrack/util/a;",
+      "Lcom/xiaomi/onetrack/util/aa;",
+      "Lcom/xiaomi/onetrack/util/ab;",
+      "Lcom/xiaomi/onetrack/util/ac;",
+      "Lcom/xiaomi/onetrack/util/b;",
+      "Lcom/xiaomi/onetrack/util/c;",
+      "Lcom/xiaomi/onetrack/util/d;",
+      "Lcom/xiaomi/onetrack/util/e;",
+      "Lcom/xiaomi/onetrack/util/f;",
+      "Lcom/xiaomi/onetrack/util/g;",
+      "Lcom/xiaomi/onetrack/util/h;",
+      "Lcom/xiaomi/onetrack/util/i;",
+      "Lcom/xiaomi/onetrack/util/j;",
+      "Lcom/xiaomi/onetrack/util/k$a;",
+      "Lcom/xiaomi/onetrack/util/k;",
+      "Lcom/xiaomi/onetrack/util/l;",
+      "Lcom/xiaomi/onetrack/util/m;",
+      "Lcom/xiaomi/onetrack/util/n;",
+      "Lcom/xiaomi/onetrack/util/o;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/b$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/b;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/c$a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/c$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/c;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/d$a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/d$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/d;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/e$a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/e$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/e;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/f$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/f$b;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/f;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/g$a$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/g$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/a/g;",
+      "Lcom/xiaomi/onetrack/util/oaid/a;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/ASUSDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/HWDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/LenovoDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/OnePlusDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/OppoDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/SamsungDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/ZTEDeviceIDHelper$1;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/a;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/b$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/b;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/c;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/d;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/e;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/f;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/g$a;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/g$b;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/g;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/h;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/i;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/j;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/k;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/l;",
+      "Lcom/xiaomi/onetrack/util/oaid/helpers/m;",
+      "Lcom/xiaomi/onetrack/util/p;",
+      "Lcom/xiaomi/onetrack/util/q;",
+      "Lcom/xiaomi/onetrack/util/r$a;",
+      "Lcom/xiaomi/onetrack/util/r;",
+      "Lcom/xiaomi/onetrack/util/s;",
+      "Lcom/xiaomi/onetrack/util/t;",
+      "Lcom/xiaomi/onetrack/util/u;",
+      "Lcom/xiaomi/onetrack/util/v;",
+      "Lcom/xiaomi/onetrack/util/w;",
+      "Lcom/xiaomi/onetrack/util/x$a;",
+      "Lcom/xiaomi/onetrack/util/x;",
+      "Lcom/xiaomi/onetrack/util/y;",
+      "Lcom/xiaomi/onetrack/util/z;",
+      "OPERATION_TRACK",
+      "OneTrack",
+      "OneTrack 2.1.4",
+      "OneTrack-Api-",
+      "OneTrack-Crashlytics",
+      "OneTrack-Crashlytics-",
+      "OneTrackApp",
+      "OneTrackExceptionHandler",
+      "OneTrackImp",
+      "OneTrackImp init : ",
+      "OneTrackImp sdk ver : 2.1.4",
+      "OneTrackLocalImp",
+      "OneTrackManager.java",
+      "OneTrackSdk",
+      "OneTrackSystemImp",
+      "OneTrack_APP_H5_Bridge",
+      "OperationTrack",
+      "PerformanceTracker.java",
+      "Query Google isLimitAdTrackingEnabled failed "
+    ]
+  },
+  "crypto_keyword_counts": {
+    "Des": 218,
+    "des": 196,
+    "rsa": 35,
+    "deS": 23,
+    "DES": 18,
+    "sqlite": 11,
+    "Signature": 11,
+    "RSA": 10,
+    "cipher": 6,
+    "MD5": 5,
+    "Cipher": 5,
+    "SIGNATURE": 4,
+    "SHA256": 4,
+    "SQLite": 4,
+    "SecretKey": 3,
+    "Rsa": 3,
+    "rsA": 3,
+    "rSa": 3,
+    "signature": 3,
+    "AES": 2,
+    "Base64": 2,
+    "SQLITE": 2,
+    "base64": 2,
+    "Aes": 1,
+    "SHA512": 1,
+    "X509": 1,
+    "SHA-256": 1,
+    "SHA1": 1,
+    "Md5": 1,
+    "RealM": 1,
+    "java.security.": 1,
+    "md5": 1,
+    "protobuf": 1,
+    "secretKey": 1
+  },
+  "library_fingerprint": {
+    "java.security": 8,
+    "javax.crypto": 4,
+    "org.json": 3
+  },
+  "elapsed_seconds": 9.7
+}
