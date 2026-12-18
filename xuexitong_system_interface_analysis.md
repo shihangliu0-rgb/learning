@@ -46,6 +46,64 @@ rea doctor                        # all Android checks must turn green
 
 ---
 
+## 0.1 ✅ Verified facts from the REAL APK (filled 2026-12-18)
+
+The three split parts (`part_000/001/002` on `master`) were reassembled and
+validated — **the APK is usable**:
+
+| Check | Result |
+|---|---|
+| Reassembled size | 270,767,660 B — matches LFS pointer exactly |
+| SHA-256 | `8b8200bd4b93f53d2c8a6af698652bb19bc691df7f549e6332a4cea77db58c2f` ✅ matches both your `hash.txt` and the LFS oid |
+| ZIP integrity | `unzip -t` OK — 19,337 entries |
+| Manifest parse | ✅ (androguard 0.4 s) |
+
+**Confirmed facts (replace the `[VERIFY]` placeholders with these):**
+
+* **Package name: `com.chaoxing.mobile`** (not `com.chaoxing.student` — use this
+  in every command below, e.g. `python code/optionA_frida_driver.py -f com.chaoxing.mobile …`)
+* Version **7.0.7** (versionCode 10998), minSdk 23 / targetSdk 31, main
+  activity `com.chaoxing.mobile.activity.SplashActivity`
+* **85 permissions** — highlights for this study:
+  `ACCESS_FINE_LOCATION`, `READ_PHONE_STATE`, `CAMERA`, `RECORD_AUDIO`,
+  `SYSTEM_ALERT_WINDOW`, **`DETECT_SCREEN_RECORDING`** (screen-recording
+  detection — exam anti-cheat), `HIGH_SAMPLING_RATE_SENSORS`, `READ_LOGS`,
+  `REQUEST_INSTALL_PACKAGES`, `KILL_BACKGROUND_PROCESSES`, plus push SDK
+  permissions (MiPush/Huawei/OPPO/vivo/Meizu/Honor) and **OAID/MSA**
+  (`com.vivo.identifier.permission.OAID_STATE_DIALOG`,
+  `com.asus.msa.SupplementaryDID.ACCESS`)
+* Components: **870 activities, 73 services, 22 receivers, 22 providers**
+* Signature: v1 entry `META-INF/SSREADER.RSA`
+* Native: 138 `.so` in `lib/arm64-v8a` — Baidu Map/Speech, **Agora RTC/RTM**
+  (live video classes), Vuforia/Unity, face & **liveness detection**
+  (`CrwLiveDetect`, `FaceDetectJni`, `CrwSpoof_dazzl`)
+
+**⚠️ Critical structural finding — the app is PACKED:**
+
+* Packer = **SecNeo / 梆梆加固**: stub classes `com.secneo.apkwrapper.*`,
+  native `libDexHelper.so`, `libsecurity8.so`, `libsecuritylib.so`,
+  `assets/meta-data/{manifest.mf, rsa.pub, rsa.sig}`
+* `classes.dex` (119 MB) is an **anti-static stub**: header declares only
+  **17 classes / 213 methods** (ARouter route tables + packer wrapper),
+  real dex content ends at **~24.8 KB** — the remaining ~119 MB is padding.
+  Route names leak modules: `modulecalculator`, `moduleclouddisk`, `modulereader`
+* `assets/RiskStub.dex` (655 KB, 541 classes) = **Bangcle everisk risk-control**
+  (`com.bangcle.everisk.Agent`, `com.coralline.sea.*`)
+
+**Workflow impact:** static REA/JADX analysis of the shipped `classes.dex` can
+only see the shell. Before Module 1's class/method tracing works on real code:
+
+1. Run the app on the rooted device and **dump the decrypted dex**
+   (`frida-dexdump -U -f com.chaoxing.mobile`, or hook
+   `dalvik.system.DexFile` / `InMemoryDexClassLoader` and write the buffer),
+2. Feed the dumped dex(es) back: `rea inspect-android-package <dumped>` /
+   `tools/scan_apk.py <dumped>`,
+3. Then continue with Modules 1–5 as written. Dynamic hooks (Module 2) work
+   **regardless of packing** — they attach to runtime classes, so start there
+   if you want results before unpacking.
+
+---
+
 # Module 1 — Preparatory Static Analysis (REAndroid / REA operation guide)
 
 ## 1.1 What REA is (so the commands make sense)

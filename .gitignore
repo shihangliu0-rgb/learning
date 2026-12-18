@@ -9,3 +9,9 @@ tools/rea/
 # large binaries / fixtures (sample APK lives on branch arena/8af007f3-learning)
 samples/*.apk
 _reference/
+
+# reassembled APK & split parts (large binaries, never commit)
+apk_parts/
+*_rebuilt.apk
+frida_events.jsonl
+*.jsonl
