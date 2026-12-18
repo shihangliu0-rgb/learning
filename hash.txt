@@ -1,0 +1,17 @@
+PS> Get-ChildItem .\apk_parts |
+>>     Select-Object Name, Length
+
+Name       Length
+----       ------
+part_000 94371840
+part_001 94371840
+part_002 82023980
+
+
+PS > Get-FileHash .\学习通.apk -Algorithm SHA256 |
+>>     Format-List
+
+
+Algorithm : SHA256
+Hash      : 8B8200BD4B93F53D2C8A6AF698652BB19BC691DF7F549E6332A4CEA77DB58C2F
+Path      : C:\Users\liushihang\Desktop\linux驱动\apk\学习通.apk
