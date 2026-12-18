@@ -6,17 +6,32 @@
 
 > **范围与安全**：材料面向技术原理学习。请只在自有设备、测试 APK 和授权沙箱中进行动态实验；不要在真实签到、考试、考勤或生产服务中提交伪造数据、重放 token 或规避服务端校验。Frida 观察脚本默认只读；Location 替换模式被限制在测试包 `org.example.locationlab`。
 
-## 证据边界与用户提供的实机验证记录
+## APK 获取、hash 验证与证据边界
 
-仓库中的 `学习通.apk` 当前仍是 **134 字节 Git LFS 指针**，不是 APK 二进制。指针声明对象大小为 `270,767,660` 字节、SHA-256 为 `8b8200bd4b93f53d2c8a6af698652bb19bc691df7f549e6332a4cea77db58c2f`。真实 APK 未进入当前共享 checkout。
+本仓库工作分支中的 `学习通.apk` 仍是 **134 字节 Git LFS 指针**，但三份分片已放在远端 `master`。本次从 `origin/master` 只读获取 `part_000`–`part_002`，没有切换当前工作分支；分片长度总计 `270,767,660` 字节。按顺序合并到 `/tmp/xuexitong.apk` 后，大小和 SHA-256 均与 LFS 指针一致，且 `unzip -t` 通过。APK 二进制保留在 `/tmp`，没有加入 Git。
 
-用户提供了在另一台 Windows 主机和 Redmi 测试手机上完成的验证记录及日志，记录称扫描使用的真实 APK 与该 LFS hash/size 一致。材料见 [`xuexitong_analysis/06_device_validation_record.md`](xuexitong_analysis/06_device_validation_record.md) 与 [`xuexitong_analysis/evidence/`](xuexitong_analysis/evidence/)。据该记录：
+本沙箱随后用已修复的 `manifest_scan.py --strings --json` 对合并后的 APK **实际重跑成功**。结果见 [`manifest-scan-local-retest.json`](xuexitong_analysis/evidence/manifest-scan-local-retest.json) 和 [`manifest-scan-local-retest.out.log`](xuexitong_analysis/evidence/manifest-scan-local-retest.out.log)：学习通 7.0.7 / 10998、85 权限、138 个 SO、`classes.dex`；六组业务关键词在壳 DEX 的字符串池中均为 0 命中。完整过程和分片校验值见 [`06_device_validation_record.md` §7](xuexitong_analysis/06_device_validation_record.md)。这只能证明 APK 文件有效并完成 Manifest/DEX 字符串盘点，不是对加固后业务代码的完整逆向。
 
-- 静态扫描为学习通 **7.0.7 / 10998**、85 权限、138 个 arm64-v8a SO、`classes.dex`；加固后预设业务字符串基本不可见。
-- Frida 17 agent 据报告在自建 `org.example.locationlab` 上安装并命中 5 个只读 hook；对学习通本身 attach/spawn 未能安装 hook，spawn/attach 后出现进程退出或 native crash。因此**没有学习通真实 API 命中、上传字段或后端接受结果**。
-- 该报告及其附件是用户提供的实机记录，当前沙箱没有手机和真实 APK，未独立复现。报告中未随附件提供的原始文件已在记录中注明缺失。
+如需复现分片重组（Git Bash/WSL，仓库根目录）：
 
-此外，当前 checkout 内 `学习通.apk` 仍是 LFS 指针，因此本工作区运行 `manifest_scan.py 学习通.apk` 会按预期报错。扫描器已修复 androguard 4.1.4 的 `get_dex_names()` iterator/JSON 序列化问题；修复在本工作区通过 Python 语法检查，但未用 APK 在本沙箱重跑扫描。AIDL/Framework 方法签名仍是 AOSP 参考，事务号需要结合设备 Android 版本/厂商 ROM 复核；公开第三方 7.0.6 报告也不能与用户验证的 7.0.7 混为一谈。
+```bash
+git fetch origin master
+tmp_apk="$(mktemp /tmp/xuexitong.XXXXXX.apk)"
+for part in part_000 part_001 part_002; do
+  git cat-file blob "origin/master:$part" >> "$tmp_apk"
+done
+wc -c "$tmp_apk"                  # 应为 270767660
+a=$(sha256sum "$tmp_apk" | awk '{print $1}')
+echo "$a"                           # 应匹配下方 LFS oid
+unzip -t "$tmp_apk" | tail -1
+# 复扫：python xuexitong_analysis/scripts/manifest_scan.py "$tmp_apk" --strings --json xuexitong_analysis/evidence/manifest-scan-local-retest.json
+```
+
+请勿把临时合并 APK 或分片提交到 Git。
+
+手机上的 Frida 结果来自用户提供的 Redmi 实机记录，未在本沙箱重跑：在自建 `org.example.locationlab` 上据报告命中 5 个只读 hook；对学习通本身 hook 安装失败/进程退出，所以**仍无学习通真实 API 命中、上传字段或服务端接受的动态证据**。记录及脱敏日志见 [`06_device_validation_record.md`](xuexitong_analysis/06_device_validation_record.md) 与 [`evidence/`](xuexitong_analysis/evidence/)。
+
+AIDL/Framework 方法签名是 AOSP 参考，事务号仍需按目标手机 Android 版本/厂商 ROM 复核。第三方公开的 7.0.6 报告不能与本次实际扫描到的 7.0.7 混为一谈。
 
 ## 文件用途
 
@@ -28,7 +43,7 @@
 | [`xuexitong_analysis/03_module3_interface_spec.md`](xuexitong_analysis/03_module3_interface_spec.md) | Android Manager → AIDL → 服务名及参数/返回值参考表；含需确认项 | 部分；事务号须在目标设备核对 |
 | [`xuexitong_analysis/04_module4_python_control.md`](xuexitong_analysis/04_module4_python_control.md) | Python 驱动 Frida（推荐）和自定义 Binder 测试服务（原理） | Option A 需要手机；Option B 需 Android 测试工程 |
 | [`xuexitong_analysis/05_module5_risk_checklist.md`](xuexitong_analysis/05_module5_risk_checklist.md) | 本地显示、上传、后端/签名校验的判定方法 | 动态结论需要测试环境；静态清单不需要 |
-| [`xuexitong_analysis/06_device_validation_record.md`](xuexitong_analysis/06_device_validation_record.md) | 用户提供的静态扫描与手机验证记录；明确学习通 Frida 注入未跑通 | 阅读记录即可；不代表本沙箱独立复现 |
+| [`xuexitong_analysis/06_device_validation_record.md`](xuexitong_analysis/06_device_validation_record.md) | 分片校验、APK 重组/静态复测，以及用户提供的手机验证记录 | 静态复测可查看附件；手机结果仍未由本沙箱复现 |
 | [`xuexitong_analysis/evidence/`](xuexitong_analysis/evidence/) | 脱敏扫描 JSON、Frida 日志、退出信息和 tombstone 摘要 | 否 |
 | [`xuexitong_analysis/scripts/manifest_scan.py`](xuexitong_analysis/scripts/manifest_scan.py) | 用 androguard 输出 APK 基本信息、权限、组件、SO 和可见 DEX 字符串 | 需要可读取的 APK；纯静态 |
 | [`xuexitong_analysis/scripts/frida/agent_sysprobe.ts`](xuexitong_analysis/scripts/frida/agent_sysprobe.ts) | Frida 17 Java agent：观察 Location、Telephony、Power、Android ID 读取和网络状态 | 是 |

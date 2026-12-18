@@ -2,7 +2,7 @@
 
 验证时间：2026-12-17 22:50–23:07（UTC+8）
 
-> **来源与复核范围：**以下是用户提供的实机验证记录，本工作区保存了随附的扫描报告和日志副本；未随附真实 APK、LocationLab Java 源码/测试 APK、run6 原始 stdout JSONL。因此这些设备结果应标为“用户提供的实测记录”，并非本沙箱独立复现。附件中的 Windows 用户目录已在副本中脱敏。
+> **来源与复核范围：**§1–§6 是用户提供的实机验证记录，本工作区保存了随附的扫描报告和日志副本；未随附真实 APK、LocationLab Java 源码/测试 APK、run6 原始 stdout JSONL。因此其中手机测试结果仍标为“用户提供的实测记录”，并非本沙箱独立复现。§7 是随后本沙箱直接从当前 `origin/master` 获取三分片、校验并重新扫描的独立静态验证。附件中的 Windows 用户目录已在副本中脱敏。
 
 验证对象：`learning-arena-b067befe-learning` 仓库、仓库附带的脚本、本机 USB 连接的 Redmi 测试手机。
 
@@ -236,3 +236,33 @@ python xuexitong_analysis/scripts/frida_run_agent.py \
 - 测试 App 的 observe 原始 JSONL（本次未随附）、测试 App 源码（本次未随附）、测试 APK（本次未随附）
 
 **未验证项：** 学习通真实 Java Manager 调用命中/调用栈/返回值、JSBridge 协议表与 `handlerClass`、OAID/IMEI/定位实际上传、服务端二次校验、`--mode lab` 在测试 App 中替换返回值的 UI 效果、更多 Android 版本/学习通版本。不能把测试 App 命中的 5 个事件当作学习通的行为结论。
+
+## 7. 当前沙箱独立验证：从 master 三分片重组并重新扫描
+
+收到用户说明分片已放在 `master` 后，本次只读执行 `git fetch origin master`，**没有切换到 master**；当前工作分支仍为 `arena/b067befe-learning`。远端 master 树中找到 `part_000`、`part_001`、`part_002` 和 `hash.txt`。`hash.txt` 列出的长度与 Git 对象实际大小一致：
+
+| 分片 | 字节数 | SHA-256（本次实算） |
+|---|---:|---|
+| `part_000` | 94,371,840 | `3ecaba17eba7f72efe935c67571f6de40fcbee8c691cf86dc9c2e0f5bb2378e7` |
+| `part_001` | 94,371,840 | `836cb710ce956dfb8e6a90a055f763ff3eebb0869a5d7d0fb27e6919a7cd692c` |
+| `part_002` | 82,023,980 | `addc89ef57fe38397d4856d970541c984130bdabff743f809a5a289112ff682d` |
+
+按顺序拼成 `/tmp/xuexitong.apk` 后，总长度为 **270,767,660 字节**，SHA-256 为 **`8b8200bd4b93f53d2c8a6af698652bb19bc691df7f549e6332a4cea77db58c2f`**，与 `学习通.apk` LFS 指针的 oid 以及 `hash.txt` 的整包值完全一致。`unzip -t` 检查结束为 `No errors detected in compressed data`。
+
+随后在本沙箱安装 androguard 4.1.4，并运行当前已修复的扫描器：
+
+```bash
+/tmp/venv/bin/python xuexitong_analysis/scripts/manifest_scan.py \
+  /tmp/xuexitong.apk --strings \
+  --json xuexitong_analysis/evidence/manifest-scan-local-retest.json
+```
+
+结果 **exit 0**。本次第一手静态扫描概要：
+
+- `com.chaoxing.mobile`，versionName `7.0.7`，versionCode `10998`，minSdk `23`，targetSdk `31`
+- 权限 85、自定义权限 8；组件计数：activity 870、activity-alias 5、service 73、receiver 22、provider 22
+- APK 中可见 DEX 名称只有 `classes.dex`；138 个 native `.so`
+- DEX 关键词命中：location/timestamp/device_id/foreground/sensor_screen/network 六组都是 0；third_party 一条 `com.secneo.apkwrapper.AW`
+- 证书 DER SHA-256：`1e27068798b6697821abbeb44a17da5483c4fb7fad7b9ce7890465ed04d0cbe0`
+
+完整 JSON 与 stdout 分别在 [`evidence/manifest-scan-local-retest.json`](evidence/manifest-scan-local-retest.json) 和 [`evidence/manifest-scan-local-retest.out.log`](evidence/manifest-scan-local-retest.out.log)。该扫描只读 APK，不执行应用。`classes.dex` 只有壳层可见、关键词缺失并不能证明业务层没有调用这些接口；仍需 REA 解包/设备观察。重组 APK 和分片只保存在 `/tmp`，未提交进 Git；仓库里的 `学习通.apk` 仍保持 LFS 指针。

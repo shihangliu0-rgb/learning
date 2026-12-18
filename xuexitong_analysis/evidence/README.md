@@ -1,10 +1,11 @@
 # 附件证据目录
 
-本目录保存用户于 2026-12-17 提供的实机验证记录和随附文本/JSON证据。它们是**用户提供的测试产物**，不是本沙箱独立采集；解释与环境细节见 [`../06_device_validation_record.md`](../06_device_validation_record.md)。
+本目录保存用户于 2026-12-17 提供的实机验证记录/附件，以及随后在当前沙箱中从 `origin/master` 三个分片重组 APK 后生成的静态扫描复测结果。来源分别在文件与 [`../06_device_validation_record.md`](../06_device_validation_record.md) 中标注。
 
 ## 文件清单
 
-- `manifest-scan.json` — 静态扫描 JSON。副本中将主机绝对路径替换为 `<redacted local path>/学习通.apk`；APK SHA-256、大小、Manifest 摘要及扫描结果未改。
+- `manifest-scan.json` — 用户提供的静态扫描 JSON。副本中将主机绝对路径替换为 `<redacted local path>/学习通.apk`；APK SHA-256、大小、Manifest 摘要及扫描结果未改。
+- `manifest-scan-local-retest.json` / `.out.log` — 当前沙箱从 Git master 三个分片重组 APK 并运行扫描器产生的独立复测结果；输入 APK 路径为临时路径 `/tmp/xuexitong.apk`，二进制未放入仓库。
 - `manifest-scan-basic.out.log`、`manifest-scan-strings.out.log` — 原始脚本修复前的控制台摘要。
 - `manifest-scan-json-failure-tail.txt` — `filter` 对象导致 JSON 不可序列化的 traceback 摘要。
 - `manifest-scan-strings-fixed.out.log` — 修复后字符串扫描摘要。

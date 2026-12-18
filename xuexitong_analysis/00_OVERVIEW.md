@@ -14,33 +14,34 @@
 | `04_module4_python_control.md` | Python 控制方案：Option A（frida-python 驱动，推荐）+ Option B（模拟 Binder 服务，原理展开） | Module 4 |
 | `05_module5_risk_checklist.md` | 风险与验证清单：本地显示字段 / 会被上传并二次校验的字段 / 强校验项 | Module 5 |
 | `06_device_validation_record.md` | 用户提供的 2026-12-17 Windows/Redmi 实机验证记录；区分静态扫描成功与学习通注入失败 | 验证补充 |
-| `evidence/` | 脱敏后的 manifest JSON、控制台日志、Frida attach/spawn 日志及 tombstone 摘要 | 验证证据 |
+| `evidence/` | 用户提供的脱敏日志/扫描 JSON + 本沙箱从 master 分片重组后独立生成的扫描 JSON 与 stdout | 验证证据 |
 | `scripts/frida/agent_sysprobe.ts` | Frida 17 系统 Manager 观察 agent（默认只读；lab 返回值替换有测试包名门禁） | Modules 2/4 |
 | `scripts/frida/agent_bridge.ts` | JSBridge 观察模板（需用本 APK REA 输出填入类名） | Module 2 |
 | `scripts/frida_run_agent.py` / `scripts/frida/build_agents.sh` | Python 驱动 Frida + 编译脚本 | Module 4 |
 
 ## 先说清楚一件事：本次证据的可信度边界
 
-当前共享 checkout 中的 `学习通.apk` 仍是 **134 字节 Git LFS 指针**（对象大小 270,767,660 字节），真实 APK 没有进入这个工作区。本沙箱无法访问 LFS media host，因此没有在此环境直接扫描 APK。
+当前共享 checkout 中的 `学习通.apk` 仍是 **134 字节 Git LFS 指针**。收到用户提示后，本沙箱只读 fetch 了 `origin/master` 的 `part_000`–`part_002`，按 `hash.txt` 长度顺序在 `/tmp` 重组；最终 SHA-256 与指针 oid 一致，`unzip -t` 通过，并在本沙箱实际运行了 androguard 静态扫描。重组 APK 未进入 Git。
 
-用户随后提供了另一台 Windows 主机上的扫描输出和 Redmi 实机验证记录：报告称被扫描 APK 的大小与 SHA-256 **匹配仓库 LFS 指针**，静态扫描结果为 7.0.7 / 10998；相关 JSON 与日志已放在 `evidence/`。这些数据在本仓库标记为**【用户提供的实机记录，当前环境未独立复现】**。Frida agent 在自建 LocationLab 上据报告通过；对学习通本身未能安装 hooks。完整叙述见 `06_device_validation_record.md`。
+用户另提供 Redmi 实机动态验证记录；其中测试 App 上的 hook 命中及学习通注入失败仍标记为**【用户提供实机记录，未独立复现】**。静态扫描现已在本沙箱用从 master 重组且 hash 匹配的 APK 独立重跑。完整过程见 `06_device_validation_record.md` §7，JSON 与 stdout 在 `evidence/manifest-scan-local-retest.*`。
 
 因此本目录的结论按以下三级证据标注，阅读时请先看标签：
 
 | 标签 | 含义 | 依据 |
 |---|---|---|
 | **【AOSP实证】** | Android Framework 侧事实（服务名、AIDL 接口、方法签名、事务号） | 直接从 `aosp-mirror/platform_frameworks_base` 的 `.aidl` 源码核对（本次实取） |
-| **【用户提供实机记录】** | 在验证者另一台 Windows 主机上对哈希匹配的 APK 运行扫描，以及 Redmi 测试手机的观察 | 附件 `01.md` 与脱敏副本 `06_device_validation_record.md`、`evidence/`；当前沙箱未独立复现，且动态 hook 未在学习通上安装成功 |
+| **【本沙箱APK静态复测】** | 从 `origin/master` 的三分片重组并校验 APK 后运行 androguard | `06_device_validation_record.md` §7 与 `evidence/manifest-scan-local-retest.json` |
+| **【用户提供实机记录】** | Redmi 测试手机的 Frida observe 过程 | 附件记录与脱敏日志；本沙箱未独立复现，且学习通动态 hooks 未安装成功 |
 | **【第三方公开分析】** | 关于学习通自身的结论（桥协议名、签名链、类名等） | 来自 `huzhihai0-sudo/xuexitong-android-reverse-analysis`、`qcxs/chaoxing`、`qcxs/study_hooks`。它们针对各自版本，不能直接等同本版本验证 |
 | **【推断/待验证】** | 由 SDK、AOSP 行为或静态特征推断；需进一步 REA/手机确认 | — |
 
 凡是写「你本地要跑 XXX 确认」的地方，都已经给出了确切命令，你跑完把输出贴回来即可收敛成第一手结论。
 
-## 你这份 APK 的基本画像（区分用户提供扫描与第三方报告）
+## 你这份 APK 的基本画像（本沙箱静态复测）
 
-- LFS 指针声明大小：**270,767,660 字节**（≈258.2 MiB），SHA-256 `8b8200bd4b93f53d2c8a6af698652bb19bc691df7f549e6332a4cea77db58c2f`。用户提供的扫描记录称真实 APK 与该指针 hash/size 一致；APK 二进制本身仍未进入当前 checkout。
-- 用户提供的另一环境静态扫描结果：包名 `com.chaoxing.mobile`、7.0.7 / 10998、minSdk 23、targetSdk 31；85 权限、138 个 arm64-v8a SO、扫描到 `classes.dex`，Application 为 `com.secneo.apkwrapper.AW`、appComponentFactory 为 `com.secneo.apkwrapper.AP`。标签：**【用户提供实机记录，未在本沙箱重跑】**。
-- 同一记录里 `--strings` 对封装 dex 只命中 `com.secneo.apkwrapper.AW`，其余预设关键词为 0；这不代表业务层没有相关 API，说明静态字符串池受加固限制。
+- LFS 指针与重组 APK 大小：**270,767,660 字节**（≈258.2 MiB），SHA-256 `8b8200bd4b93f53d2c8a6af698652bb19bc691df7f549e6332a4cea77db58c2f`；最终 hash 匹配。
+- 本沙箱扫描结果：包名 `com.chaoxing.mobile`、7.0.7 / 10998、minSdk 23、targetSdk 31；85 权限、8 自定义权限、138 个 arm64-v8a SO，扫描到 `classes.dex`；Application 为 `com.secneo.apkwrapper.AW`、appComponentFactory 为 `com.secneo.apkwrapper.AP`。标签：**【本沙箱APK静态复测】**。
+- `--strings` 对可见壳 dex 只命中 `com.secneo.apkwrapper.AW`，location/timestamp/device_id/foreground/sensor_screen/network 六组均为 0。**这不证明业务层没有相关 API**；它说明打包后的 DEX 字符串池不足以做业务结论。
 - 更早公开的第三方报告针对 **7.0.6（270,724,998 字节）**，是版本不同的交叉参考，不能替代用户提供的 7.0.7 扫描结果。【第三方公开分析】
 - 百度定位/地图/语音、Agora、云从、听云、友盟、xCrash/uCrash、厂商推送等 SDK 结论仍来自第三方报告与 qcxs 文档；需以本版资源/运行行为进一步验证。【第三方公开分析】
 - 反注入：`libmsaoaidsec.so` 的 `INIT_ARRAY` 构造函数会扫 `/proc/self/maps`、线程名、`TracerPid`，命中即 `_exit(0)`（表现为 Frida 注入后进程 0.3 秒静默消失，`dumpsys activity exit-info` 只有 `EXIT_SELF/0`）。【第三方公开分析，qcxs/chaoxing anti-injection.md】
