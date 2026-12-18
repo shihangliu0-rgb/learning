@@ -15,3 +15,6 @@ apk_parts/
 *_rebuilt.apk
 frida_events.jsonl
 *.jsonl
+
+# third-party analysis clones
+tools/ChaoxingSignFaker/
