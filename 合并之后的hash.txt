@@ -1,0 +1,6 @@
+PS C:\Users\liushihang\Desktop> Get-FileHash .\app.apk -Algorithm SHA256
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          CBB573A86C4061C5944A0A7D183A236FF20025396FD9BE0947032285CF1A7C26       C:\Users\liushihang\Desktop\a...
+
