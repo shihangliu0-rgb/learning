@@ -1,52 +1,52 @@
-// Frida 17.x probe for the GCV1 VehicleVertData mod check.
+// Frida 17.x probe v2 for the GCV1 VehicleVertData mod check.
 // Usage: frida -U -n <process> -l hello.js
+// Prints: every open of an APK/asset/obb/.dat-like path (broad filter),
+// and a running count of LzmaDec_DecodeReal_3 calls (summary every 2s).
 
-const FILTER = /VehicleVertData|Additional|\.dat$/;
+const FILTER = /assets|\.apk|\.obb|Additional|Vehicle|\.dat|\.gcv|GCV/i;
 
 function exportOf(modName, sym) {
   const m = Process.findModuleByName(modName);
   return m ? m.findExportByName(sym) : null;
 }
 
-// 1) Filesystem opens
-for (const [name, argIdx] of [['open', 0], ['openat', 1], ['fopen', 0]]) {
+function logPath(tag, path) {
+  if (path && FILTER.test(path)) console.log(`[${tag}] ${path}`);
+}
+
+// 1) libc file opens
+for (const [name, idx] of [['open', 0], ['openat', 1], ['fopen', 0]]) {
   const p = exportOf('libc.so', name);
   if (!p) continue;
   Interceptor.attach(p, {
-    onEnter(args) {
-      const path = args[argIdx].readCString();
-      if (path && FILTER.test(path)) console.log(`[open:${name}] ${path}`);
-    }
+    onEnter(args) { logPath(`open:${name}`, args[idx].readCString()); }
   });
 }
 
-// 2) APK assets
-const aopen = exportOf('libandroid.so', 'AAssetManager_open');
-if (aopen) {
-  Interceptor.attach(aopen, {
-    onEnter(args) {
-      const path = args[1].readCString();
-      if (path && FILTER.test(path)) console.log(`[asset] ${path}`);
-    }
+// 2) AAssetManager (APK assets)
+for (const sym of ['AAssetManager_open', 'AAssetManager_openDir']) {
+  const p = exportOf('libandroid.so', sym);
+  if (p) Interceptor.attach(p, {
+    onEnter(args) { logPath(sym, args[1].readCString()); }
   });
 }
 
-// 3) LZMA decoder in libpayback3.so (LzmaDec_DecodeReal_3 = 0x554cc0)
+// 3) LZMA decoder in libpayback3.so: count calls
 const LZMA_OFF = 0x554cc0;
-let tries = 0;
+let lzmaCalls = 0;
+let attached = false;
 const timer = setInterval(() => {
-  tries++;
   const m = Process.findModuleByName('libpayback3.so');
-  if (m) {
-    console.log(`[mod] libpayback3.so base=${m.base} size=${m.size}`);
+  if (m && !attached) {
+    attached = true;
+    console.log(`[mod] libpayback3.so base=${m.base}`);
     Interceptor.attach(m.base.add(LZMA_OFF), {
-      onEnter() { this.t = Date.now(); }
+      onEnter() { lzmaCalls++; }
     });
-    clearInterval(timer);
-  } else if (tries > 60) {
-    clearInterval(timer);
-    console.log('[mod] libpayback3.so not loaded after 60s');
   }
-}, 1000);
+}, 500);
+setInterval(() => {
+  if (attached) console.log(`[lzma] calls so far: ${lzmaCalls}`);
+}, 2000);
 
-console.log('[probe] loaded');
+console.log('[probe v2] loaded; now open the car selection / vehicle screen');
